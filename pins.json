@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "note": "Qwen4-35B-A3B (Unsloth UD-IQ3_XXS) on one AMD Radeon RX 7900 XTX (24 GiB GDDR6, RDNA 3, gfx1100, Windows WDDM): pinned upstream Strata v0.2.27 + 20 verified HIP patches + public 75-row hipBLASLt tuning table + deterministic verification anchors.",
+  "hardware": {
+    "gpu": "AMD Radeon RX 7900 XTX (24 GiB GDDR6, 96 CUs / 48 WGPs, 96 MB Infinity Cache)",
+    "arch": "gfx1100",
+    "os": "Windows 11 (WDDM)",
+    "clr": "Stock AMD Adrenalin Windows CLR (C:\\WINDOWS\\SYSTEM32\\amdhip64_7.dll, zero System32 or registry edits)",
+    "power_limit_disclosure": "+15% AMD Adrenalin Power Limit (~360-380 W sustained board power; disclosed in all benchmark tables)"
+  },
+  "toolchain": {
+    "sdk": "AMD TheRock Windows ROCm nightlies",
+    "rocm_version": "10.2.0a20260930",
+    "packages": [
+      "rocm==10.2.0a20260930",
+      "rocm-sdk-core==10.2.0a20260930",
+      "rocm-sdk-devel==10.2.0a20260930",
+      "rocm-sdk-device-gfx1100==10.2.0a20260930",
+      "rocm-sdk-libraries==10.2.0a20260930"
+    ],
+    "compiler": "clang++ (TheRock LLVM 22+; avoids ROCm 6.4 LLVM 20.0.0 permlanex16 silicon codegen bug)",
+    "cmake_flags": [
+      "-DSTRATA_ENABLE_HIP=ON",
+      "-DSTRATA_ENABLE_CUDA=OFF",
+      "-DSTRATA_ENABLE_SYCL=OFF",
+      "-DSTRATA_GEOMETRY=q4_lite",
+      "-DSTRATA_NATIVE_EXPERTS=ON",
+      "-DSTRATA_Q6K_EXPERTS=ON",
+      "-DSTRATA_AMD_COMMUNITY_TUNING=ON",
+      "-DSTRATA_OWN_CPU_QUANT=ON",
+      "-DSTRATA_PORTABLE=ON",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1100",
+      "-DCMAKE_BUILD_TYPE=Release"
+    ]
+  },
+  "engine": {
+    "repo": "https://github.com/Niko1221/Strata.git",
+    "tag": "v0.2.27",
+    "rev": "117c554a849ee34b46be7055de552d32fb1aa2b1",
+    "base_tree": "b2a6d32ea5ae182e8113fbfe98f00a5790b7be6c",
+    "series": "patches/hip",
+    "patched_tree": "8b1198cf9b2e91cf0b1d855e062faaa55ffdbd46",
+    "patched_engine_tree": "471aa52db03847a5cf081a1ef1e9fa213dd04eaf",
+    "reference_binary_sha256": "036ebe5a997568ac4f66bbe5476101c170db945990c96beadd77aff4e4ae6699",
+    "license": "MIT"
+  },
+  "patches": {
+    "dir": "patches/hip",
+    "files": {
+      "0001-feat-hip-enable-STRATA_Q4_OPT-fused-256x8-router-and.patch": [
+        10326,
+        "42d8ea92e423ee61da82e85291aa64bf36787db3dfadfbdbec315a179e46085d"
+      ],
+      "0002-perf-hip-fix-rdna_q80_wmma-split-K-and-route-T-8-to-.patch": [
+        16102,
+        "305394fc4512a24d5c5011a90cc31aa5052698e5570dc573a71dbb4f3d04f0c6"
+      ],
+      "0003-perf-hip-exact-FP32-2-kernel-RDNA3-HC-Q8_0.patch": [
+        17082,
+        "50a26db29504b56348047df6f42719ba1ec31d3c21dff99ddd794dd2fcb80db6"
+      ],
+      "0004-perf-mtp-default-lossless-draft-only-sliding-window-.patch": [
+        5985,
+        "dc161d293f7143c0c0810453f56deabd3ddb74c9ae1eed15a680784a3ed9f874"
+      ],
+      "0005-perf-hip-Wave32-RDNA3-QSA-INT8-v3-attention-default.patch": [
+        34026,
+        "c70ecb8e6a6b48bed4035ca05ec88a730a9bf96971f0e4f10fd51ab931f16014"
+      ],
+      "0006-perf-hip-RDNA3-q4_lite-2048-512-MoE-sub16-fused-gate.patch": [
+        28482,
+        "3bc8067355440cdbde024bbe2cd2a916c793f4686e863ef319575aff6246e50f"
+      ],
+      "0007-perf-hip-RDNA3-GDN-2D-grid-a-b-fused-conv-a-b-split.patch": [
+        20892,
+        "307a19e22464bbc8db824e44c770f42eda81e5528b6dd20b375bf61c8f9d60c5"
+      ],
+      "0008-perf-hip-HC-v2-aligned-4-u32-RPW-4-gr_down-GDN-out_n.patch": [
+        17682,
+        "9e68339bc1b0af4787753b0f98690b787ecac384b37ef51bc8ae6e748c73d901"
+      ],
+      "0009-feat-spec-MIT-JSON-escape-copy-spec-LookConf-DeferMt.patch": [
+        44213,
+        "e33d8199827ae853f076c826df49b25b8479e4a769a2e2af8782e05dcdecd0b9"
+      ],
+      "0010-feat-spec-opt-in-copy-resume-cursor.patch": [
+        29379,
+        "f6964cc9ccb88a56210c6d43839cfe1340534ba18dd8b5f3e29b9634a1ba1963"
+      ],
+      "0011-feat-spec-opt-in-dflash2-causal-drafter-hooks.patch": [
+        47258,
+        "970bf1d34cddd4338101133107e431dd87d91337eefa6a64599637b1be3d9ce2"
+      ],
+      "0012-perf-hip-zero-doorbell-sync-gdn-qkvz-fusion-vhead.patch": [
+        51018,
+        "cbaa01f31567ca5b9eed7ac460a8a6a2a0978ad6d2df96819e55272c0274160f"
+      ],
+      "0013-fix-spec-guard-suffix-chain-window-cap-by-lookup_max_t.patch": [
+        2276,
+        "228239c275e902778d548a0d983ee77ef1545d91e2810031d4380a553247c00f"
+      ],
+      "0014-perf-hip-split-graph-verify-qsa-pair-fusions-pf-batch.patch": [
+        51412,
+        "728312536884f0fe08cd172680de6729787c5b0c79636ae03aab4a074dda9566"
+      ],
+      "0015-feat-batch-opt-in-multi-slot-df2-max-t-16.patch": [
+        42368,
+        "f7d947f7f870af64de3a5f512bd0290986af27cd725706499f5f8e1a68cd0825"
+      ],
+      "0016-perf-hip-out-quant-fuse-and-opt-in-batch-buckets.patch": [
+        62874,
+        "09c722423649f5b05d284e521ca4f0d628886408e8c7c9d68f2b141ace6772d4"
+      ],
+      "0017-perf-hip-slab-arena-h11p-q4k-hgl-flush-wmma-det.patch": [
+        76582,
+        "ea38eba5e05c028ca92ceb67023e6dade2f5b0c19708b4b3f09e6d33bcb1bcf3"
+      ],
+      "0018-perf-hip-bit-exact-rdna3-verify-kernels-t9-16-cliff.patch": [
+        33443,
+        "d0ebe2ac977abc52e078d65f0465027d1f020f035c24d9381fb0aa5871becc5b"
+      ],
+      "0019-perf-hip-hc-gr-up-nsplit-and-opt-in-q6k-wmma.patch": [
+        16581,
+        "67b82c9587b00239359ef27085f4afb7f0c3bd229459fa5b48118b8c9d1dfe00"
+      ],
+      "0020-fix-defaults-discrete-rdna3-bare-cli-defaults.patch": [
+        7436,
+        "d789d0a39fc32c61ad093bf603ffbf430471939587f44bcb12a1b27581eda9da"
+      ]
+    }
+  },
+  "tuning": {
+    "dir": "tuning",
+    "files": {
+      "gfx1100-hipblaslt-100500-qwen4-2048-75row.txt": [
+        2269,
+        "569f52bad06f1848c8bbf77d0241ad53b0ccd1a46b8daaddd54563cf2de0429b"
+      ]
+    },
+    "rows": 75,
+    "hipblaslt_version": 100500,
+    "arch": "gfx1100",
+    "env_var": "STRATA_HIPBLASLT_TUNING"
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "architecture": "q4_lite (40 layers, 256 experts / 8 active, 2048 hidden, 512 expert FFN, 30 GDN + 10 QSA, Hyper-Connections, PLE, built-in MTP head)",
+    "provider": "Unsloth",
+    "quant": "UD-IQ3_XXS",
+    "gguf_trunk_filename": "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "gguf_trunk_bytes": 17214963808,
+    "packed_trunk_gguf_bytes": 16728177792,
+    "ple_note": "Shard 00002-of-00002 holds the Per-Layer Embeddings (PLE) streamed directly via --ple-io direct.",
+    "drafter_default": "Built-in Apache-2.0 MTP head (--mtp q4_0-dvocab --spec 7 --spec-min-p 0.35 --lookup-chain 4); no third-party or private drafter weights required."
+  },
+  "anchors": {
+    "p18k_lt75_and_bare_pf8192": {
+      "sha12": "a1b3dfaa02f6",
+      "note": "Exact 3/3 match on LT75 (pf4096 & pf8192) and BARE pf8192"
+    },
+    "p18k_bare_pf4096": {
+      "sha12": "b8d55503c4dc",
+      "note": "Exact 3/3 match on BARE pf4096 (matches Stock v0.2.26 BARE 3/3)"
+    },
+    "long_form_anchors_lt75_pf4096": {
+      "anchor_a": {
+        "sha16": "311a197f86954631",
+        "ctok": 3548
+      },
+      "anchor_b": {
+        "sha16": "8bced20e83885dd7",
+        "ctok": 5538
+      },
+      "total_ctok": 9086
+    },
+    "long_form_anchors_lt75_pf8192": {
+      "anchor_a": {
+        "sha16": "70aab87fe7102205",
+        "ctok": 3675
+      },
+      "anchor_b": {
+        "sha16": "782526bb7d444b8d",
+        "ctok": 5263
+      },
+      "total_ctok": 8938
+    }
+  },
+  "licenses": {
+    "recipe_repo": "MIT (LICENSE)",
+    "engine_upstream_and_patches": "MIT (Niko1221/Strata)",
+    "third_party_json_copy": "MIT (THIRD_PARTY_MIT_LLAMAMPERE.md \u2014 Copyright (c) 2023-2026 The ggml authors; Copyright (c) 2026 llamAmpere contributors)",
+    "model_weights": "Apache-2.0 (Qwen4-35B-A3B; not redistributed in this repository)"
+  }
+}
