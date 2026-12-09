@@ -12,6 +12,7 @@ This repository is a **frozen, reproducible, bit-exact engine recipe** built on 
 
 - **`0`-env BARE (`configs/profile_bare_0env.json`, `--prefill 8192`):** **`251.7 tok/s`** `cur_mean` (`24K`/`45K` decode, `pf4096`), **`375.1–379.4 tok/s`** `p18k` (`146–149 tok/s` raw `T=1` `nospec`), **`3,083–3,295 tok/s`** prefill (`8K–45K` at `--prefill 8192`), **`~3.80–4.05 GiB`** free VRAM.
 - **Recommended `1`-env `LT75 + pf8192` (`configs/profile_lt75_pf8192.json`):** **`3,534–3,930 tok/s`** prefill (`8K–45K`, **`+18.8%` to `+31.7%`** over `pf4096`), **`353.0 tok/s`** `p18k` (~6% lower decode than BARE on identical `a1b3dfaa02f6` output; bundled `LT75 + W16=1024` `cur_mean = 235.0 tok/s` in Table 1), **`~3.75–4.05 GiB`** free VRAM (**`0 MiB`** VRAM penalty vs `pf4096`).
+- **Content-dependent solo MTP decode:** Built-in MTP decode speed varies by workload and context regime — **`~220–265 tok/s`** generating or editing code (including `59K–91K` multi-turn coding), **`~143–160 tok/s`** on long-context codebase reading (`16K–256K` all-VRAM), **`~127–130 tok/s`** tiered over DDR4 (`384K–512K`), and **`~146–151 tok/s`** raw `nospec` (`T=1`, without MTP).
 - **VRAM & stability:** **`+1.6–1.8 GiB`** combined free-VRAM recovery vs stock `v0.2.26` (`STRATA_HIP_SLAB_ARENA=1` contributes `~462 MiB` standalone WDDM overhead savings + removing legacy `Q8_PACKED`/`Q6_PACKED`/`EXPDEC` saves `~1.1 GiB` + keeping `W16=0`), **`10,240 / 10,240` experts resident**, **`0` evictions**, **`0` TDRs**, stock `C:\WINDOWS\SYSTEM32\amdhip64_7.dll` (`0` System32 or Windows registry edits).
 - **Internal long-context solo decode trajectory:** In separate internal multi-turn agentic sessions (not reproducible from this engine-only repository), pure decode rose from **`~170–182 tok/s`** (`170.1` median / `176–182` aggregate on Day 1) to **`244–252 tok/s`** (`+39–48%`).
 - **What we did NOT hit (stated upfront):** We did **not** reach `300+ tok/s` sustained solo decode on general reasoning/agentic workloads. Per-round HIP verify profiling (`T=1..16`) showed why: at `~2.3–2.8` accepted tokens/round with built-in MTP, memory bandwidth (`24 GiB` GDDR6 across 256-expert MoE + 30 GDN + 10 QSA + Hyper-Connections) bounds sustained solo decode around `~245–265 tok/s`, and aggressive lossy shortcuts (`HC INT8`, `Q8_0 WMMA`) broke logit fidelity (`KL 0.118–17.7`) and were rejected or defaulted OFF.
@@ -89,6 +90,25 @@ Tested on the frozen patched binary (`036ebe5a...`) with **`W16=0`** under both 
 | **Long-form anchors A/B (ctok / wall)** | `9,004` / `63.18 s` | `9,017` / `55.61 s` | **`9,086` / `59.07 s`** *(pf4096 anchor)* | **`8,938` / `50.99 s`** *(pf8192 anchor)* | **`-13.7%` wall / `-12.2%` per-tok** |
 | **Startup / Min Free VRAM (MiB)** | `3,795` / `4,053` | `3,795` / `4,052` | `3,752` / `4,045` | **`3,752` / `4,053`** | **`0 MiB` penalty** |
 | **Med Power / `gfx_clk` / Peak Junc** | `376 W` / `2,896` / `80 °C` | `368 W` / `2,814` / `82 °C` | `317 W` / `2,941` / `73 °C` | `362 W` / `2,892` / `79 °C` | `0` evict / `0` TDR |
+
+---
+
+## High-Context (`128K` / `256K` / `512K` Tiered DDR4) & Multi-Session Concurrency
+
+Because `STRATA_HIP_SLAB_ARENA=1` + bare-CLI default cleanup recovered `+1.6–1.8 GiB` of WDDM VRAM, one **24 GiB RX 7900 XTX (`10,240/10,240` experts resident, `1`-env `LT75`, `--prefill 8192`, `+15%` PL, `96 GiB DDR4` host RAM)** scales cleanly from **`128K`/`256K` 100% all-VRAM** to **`512K` tiered** and **`N = 2 / 4 / 8` concurrent sessions** (`0` expert evictions, `0` TDRs across all runs). Full tables, 6-turn coding loop (`45.7K → 91.3K`, `218.9 tok/s` pure decode / `180.6 tok/s` E2E / `86.2%` warm KV hit), and portable configs live in [`docs/HIGH_CONTEXT_AND_CONCURRENCY.md`](docs/HIGH_CONTEXT_AND_CONCURRENCY.md) and [`runs/20261209_highctx_and_multislot/`](runs/20261209_highctx_and_multislot/). *(Note: the codebase-reading and coding-session prompts were drawn from a private Python project not redistributed here, so these high-context rows are reference measurements rather than byte-for-byte reproducible from this repository.)*
+
+| Profile / Case | `N` | Mode (`max_ctx / kv_res`) | Live Ctx (Total) | Cold Prefill (`tok/s`) | Per-Slot Dec (`tok/s`) | **True Agg Dec (`tok/s`)** | **vs `1×` Solo** | Min Free VRAM (`MiB`) | Host RAM (`GiB`, DDR4) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| **Solo `16K → 112K`** | `1` | `131072 / 131072` (100% VRAM) | `15.9K → 111.3K` | `3,167 → 3,096` | `151.3 → 145.0` *(codebase reading)* | `151.3 → 145.0` | `1.00×` | `2,541` | — |
+| **Solo `128K` 6-Turn Coding** | `1` | `131072 / 131072` (100% VRAM) | `45.7K → 91.3K` | `2,956` *(cold)* | **`218.9`** *(252–263 code)* | **`218.9`** *(180.6 E2E)* | `1.00×` | `2,333` | — |
+| **Solo `256K` Coding** | `1` | `262144 / 262144` (**100% VRAM**) | **`255.5K`** | **`2,850.5`** | **`152.3`** | **`152.3`** | `1.00×` | **`1,149`** | `61.69` |
+| **Solo `512K` Tiered** | `1` | `524288 / 131072` (DDR4 Tiered) | **`506.0K`** | **`2,417.4`** | **`127.4`** | **`127.4`** | `1.00×` | **`1,884`** | `68.15` |
+| **`2×` Coding (All-VRAM)** | `2` | `81920 / 81920` (All-VRAM) | `134.2K` | `2,322.4` | `80.7` *(lockstep `1.83×`)* | **`147.8`** | **`0.85×`** *(vs 174.7)* | `1,199` | `59.52` |
+| **`4×64K` (Best Multi-Session)** | `4` | `65536 / 32768` (DDR4 Tiered) | `196.1K` | **`2,901.3`** | `43.9` *(lockstep `3.69×`)* | **`162.0`** | **`0.84×`** *(vs 193.2)* | **`1,678`** | `63.91` |
+| **`4×128K` Coding (`512K`)** | `4` | `131072 / 32768` (DDR4 Tiered) | **`443.4K`** | **`2,665.0`** | *(cold pipelined wave)* | — | — | `1,101` | `71.55` |
+| **`8×64K` Max (`512K`)** | `8` | `65536 / 16384` (DDR4 Tiered) | **`390.5K`** | **`2,763.5`** | `22.3` *(lockstep `6.84×`)* | **`152.6`** | **`0.79×`** *(vs 193.2)* | `773` | `71.15` |
+
+- **Honest multi-session takeaway:** Under Apache-2.0 `--batch-mtp`, lockstep multi-slot aggregate decode runs at **`0.79×–0.85×` of `1×` solo** because `--batch-mtp` shares a fixed `kVerifyNarrowT = 8` verify window across active slots (`N=8` splits `1×8` = zero speculation/slot) and raises 256-expert MoE fan-out. Use **`N = 1` Solo** (`configs/profile_lt75_pf8192.json`, `profile_lt75_256k_vram.json`, `profile_lt75_512k_tiered.json`) for maximum raw throughput and lowest latency, or **`N = 4` (`kv_resident = 32768`, `configs/profile_lt75_batch4_sweetspot.json`)** for multi-agent/multi-user workloads with tool/`pytest`/human think gaps (avoiding Windows WDDM prefill throttling seen when pushing tiered `N=4` to `kv_resident = 49152`).
 
 ---
 
@@ -235,11 +255,11 @@ Full negative-results engineering log in [`docs/WHAT_DIDNT_WORK.md`](docs/WHAT_D
 ├── THIRD_PARTY_MIT_LLAMAMPERE.md      # Verbatim MIT notice for JsonCopyDrafter (must ship w/ binaries)
 ├── patches/hip/                       # 20 verified git format-patch files + SERIES.md
 ├── tuning/                            # Public 75-row gfx1100 hipBLASLt tuning table
-├── configs/                           # Portable 0-env bare & 1-env LT75 (pf8192 / pf4096) profiles
+├── configs/                           # Portable 0-env bare, 1-env LT75 (128K/256K/512K), and 4x64K sweet-spot profiles
 ├── scripts/                           # setup_windows.ps1, serve_*.ps1, verify_pins.py, verify_hsaco_spills.py, bench_interleaved.py, win_gpu_telemetry.py
 ├── gates/                             # anchors.json + verify_gates.py (logits bit-exact, T-inv, greedy)
-├── docs/                              # BUILD_WINDOWS_XTX.md, WHAT_DIDNT_WORK.md, BENCHMARK_METHODOLOGY.md
-├── runs/20261209_step1_interleaved/   # Sanitized raw JSONs (gate results, 52/52 HSACO spills, N=3 summary)
+├── docs/                              # BUILD_WINDOWS_XTX.md, HIGH_CONTEXT_AND_CONCURRENCY.md, WHAT_DIDNT_WORK.md, BENCHMARK_METHODOLOGY.md
+├── runs/                              # Sanitized raw JSONs (20261209_step1_interleaved/ + 20261209_highctx_and_multislot/)
 └── reports/                           # FINAL_ENGINE_BENCHMARK_REPORT.md + sanitized engine archive/
 ```
 
