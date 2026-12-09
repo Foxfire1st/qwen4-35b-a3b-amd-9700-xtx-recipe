@@ -1,0 +1,48 @@
+{
+  "name": "profile_gsq_lt75_batch4_64k_vram",
+  "description": "Best multi-session profile on RX 7900 XTX (24 GiB) running GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP: 4 concurrent 64K sessions (256K total) 100% all-in-VRAM (zero WDDM tiering cliff!), 263.9 tok/s true lockstep aggregate decode (0.97x vs 46K solo / 1.39x vs 256K solo), 72.2 tok/s/slot, and 2,548 MiB free VRAM.",
+  "env": {
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+  },
+  "cli_args": [
+    "serve",
+    "--pack", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple",
+    "--native", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--native-dense-gguf", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--ple-gguf", "$MODEL_DIR/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "--expert-profile", "$MODEL_DIR/expert-profile-40x256.bin",
+    "--expert-cache", "10240",
+    "--max-context", "65536",
+    "--kv", "int8",
+    "--kv-resident", "65536",
+    "--vram-reserve-mib", "512",
+    "--ple-io", "direct",
+    "--prefill", "8192",
+    "--mtp", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/mtp-gsq-dec7-q4_0-dvocab",
+    "--spec", "7",
+    "--spec-min-p", "0.50",
+    "--lookup-chain", "4",
+    "--batch", "4",
+    "--batch-mtp",
+    "--conversation-cache-mib", "16384",
+    "--conversation-cache-slots", "4",
+    "--host", "127.0.0.1",
+    "--port", "8080"
+  ],
+  "expected_vram_free_mib": {
+    "min_adl_during_4x64k_all_vram": 2548
+  },
+  "measured_reference": {
+    "total_prompt_tokens": 190625,
+    "cold_agg_prefill_tok_s": 3422.6,
+    "warm_lockstep_eff_c": 3.65,
+    "warm_per_slot_decode_tok_s": 72.2,
+    "warm_true_agg_decode_tok_s": 263.9,
+    "warm_wave_e2e_tok_s": 248.2,
+    "scaling_vs_46k_solo_denom": 0.97,
+    "scaling_vs_256k_solo_denom": 1.39,
+    "peak_host_ram_gib_ddr4": 60.06,
+    "expert_evictions": 0,
+    "tdrs": 0
+  }
+}

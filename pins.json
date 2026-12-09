@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "note": "Qwen4-35B-A3B (Unsloth UD-IQ3_XXS) on one AMD Radeon RX 7900 XTX (24 GiB GDDR6, RDNA 3, gfx1100, Windows WDDM): pinned upstream Strata v0.2.27 + 20 verified HIP patches + public 75-row hipBLASLt tuning table + deterministic verification anchors.",
+  "note": "Qwen4-35B-A3B (ISTA-DASLab GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP; see branch unsloth-ud-iq3-xxs for Unsloth UD-IQ3_XXS) on one AMD Radeon RX 7900 XTX (24 GiB GDDR6, RDNA 3, gfx1100, Windows WDDM): pinned upstream Strata v0.2.27 + 22 verified HIP patches + public 75-row hipBLASLt tuning table + deterministic verification anchors.",
   "hardware": {
     "gpu": "AMD Radeon RX 7900 XTX (24 GiB GDDR6, 96 CUs / 48 WGPs, 96 MB Infinity Cache)",
     "arch": "gfx1100",
     "os": "Windows 11 (WDDM)",
     "clr": "Stock AMD Adrenalin Windows CLR (C:\\WINDOWS\\SYSTEM32\\amdhip64_7.dll, zero System32 or registry edits)",
-    "power_limit_disclosure": "+15% AMD Adrenalin Power Limit (~360-380 W sustained board power; disclosed in all benchmark tables)"
+    "power_limit_disclosure": "+15% AMD Adrenalin Power Limit (~370-410 W sustained / 441-449 W peak board power; disclosed in all benchmark tables)"
   },
   "toolchain": {
     "sdk": "AMD TheRock Windows ROCm nightlies",
@@ -39,9 +39,10 @@
     "rev": "117c554a849ee34b46be7055de552d32fb1aa2b1",
     "base_tree": "b2a6d32ea5ae182e8113fbfe98f00a5790b7be6c",
     "series": "patches/hip",
-    "patched_tree": "8b1198cf9b2e91cf0b1d855e062faaa55ffdbd46",
-    "patched_engine_tree": "471aa52db03847a5cf081a1ef1e9fa213dd04eaf",
-    "reference_binary_sha256": "036ebe5a997568ac4f66bbe5476101c170db945990c96beadd77aff4e4ae6699",
+    "patched_tree": "504821532a3db3823a7edd93c4e1b247b7e00ad6",
+    "patched_engine_tree": "4280e15630a1bc0e401d7176ec0ca479fe12cc37",
+    "reference_binary_sha256": "59a18d12d04cf583189325bc8d94f44694683e9aca0de49eef675958b5cf931c",
+    "unsloth_branch_0001_0020_tree": "8b1198cf9b2e91cf0b1d855e062faaa55ffdbd46",
     "license": "MIT"
   },
   "patches": {
@@ -126,6 +127,14 @@
       "0020-fix-defaults-discrete-rdna3-bare-cli-defaults.patch": [
         7436,
         "d789d0a39fc32c61ad093bf603ffbf430471939587f44bcb12a1b27581eda9da"
+      ],
+      "0021-feat-hip-unlock-iq2-down-projections-and-fail-closed-.patch": [
+        7330,
+        "5b56de61ef350bceacd511c8b01a63c5b4b8e4f495cfcc22a8640c7101fb7f7a"
+      ],
+      "0022-perf-hip-gdn-pair2-kq-wide16-and-rdna3-iq2-moe.patch": [
+        20064,
+        "949d0f52b14b36b20eb8bdafae4cd77c39970dff2afbaa1f08902326a8404f90"
       ]
     }
   },
@@ -145,50 +154,37 @@
   "model": {
     "name": "Qwen4-35B-A3B",
     "architecture": "q4_lite (40 layers, 256 experts / 8 active, 2048 hidden, 512 expert FFN, 30 GDN + 10 QSA, Hyper-Connections, PLE, built-in MTP head)",
-    "provider": "Unsloth",
-    "quant": "UD-IQ3_XXS",
-    "gguf_trunk_filename": "Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
-    "gguf_trunk_bytes": 17214963808,
-    "packed_trunk_gguf_bytes": 16728177792,
-    "ple_note": "Shard 00002-of-00002 holds the Per-Layer Embeddings (PLE) streamed directly via --ple-io direct.",
-    "drafter_default": "Built-in Apache-2.0 MTP head (--mtp q4_0-dvocab --spec 7 --spec-min-p 0.35 --lookup-chain 4); no third-party or private drafter weights required."
+    "provider": "ISTA-DASLab (GSQ-RCO)",
+    "hf_repo": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "license": "Apache-2.0",
+    "quant": "GSQ-RCO IQ3_XXS (3.25 bpw mixed-precision; IQ2_XXS/IQ2_XS/IQ2_S/IQ3_XXS/IQ3_S/IQ4_XS/Q4_K/Q5_K)",
+    "gguf_trunk_filename": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "gguf_trunk_bytes": 15537914144,
+    "gguf_ple_filename": "ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "gguf_ple_bytes": 40960917696,
+    "packed_trunk_gguf_bytes": 15051128128,
+    "pack_note": "Pack trunk40 with Strata tools/iq_pack.py --compat-bf16 and extract/repack blk.40 via scripts/repack_mtp_q4_0.py (Q4_K -> Q4_0, ~17s). Full BF16 PLE streams via --ple-io direct.",
+    "drafter_default": "Built-in Apache-2.0 Dec-7 MTP head repacked to Q4_0 (--mtp mtp-gsq-dec7-q4_0-dvocab --spec 7 --spec-min-p 0.50 --lookup-chain 4; use --spec-min-p 0.35 or 0.50 interchangeably for general coding); no third-party or private drafter weights required.",
+    "alternative_branch": "unsloth-ud-iq3-xxs (Unsloth UD-IQ3_XXS archive; also bit_diff=0 compatible with all 22 patches)"
   },
   "anchors": {
-    "p18k_lt75_and_bare_pf8192": {
+    "gsq_rco_p18k_lt75_and_bare_pf8192": {
+      "sha12": "e5d78b0048e2",
+      "note": "Exact 3/3 match on GSQ-RCO IQ3_XXS with Patches 0001..0022 (LT75 Dec-5, LT75 Dec-7 Q4_0, and BARE pf8192)"
+    },
+    "unsloth_p18k_lt75_and_bare_pf8192": {
       "sha12": "a1b3dfaa02f6",
-      "note": "Exact 3/3 match on LT75 (pf4096 & pf8192) and BARE pf8192"
+      "note": "Exact 3/3 zero-regression match on Unsloth UD-IQ3_XXS with Patches 0001..0022 (bit_diff=0 across T=1..16 vs Patches 0001..0020)"
     },
-    "p18k_bare_pf4096": {
+    "unsloth_p18k_bare_pf4096": {
       "sha12": "b8d55503c4dc",
-      "note": "Exact 3/3 match on BARE pf4096 (matches Stock v0.2.26 BARE 3/3)"
-    },
-    "long_form_anchors_lt75_pf4096": {
-      "anchor_a": {
-        "sha16": "311a197f86954631",
-        "ctok": 3548
-      },
-      "anchor_b": {
-        "sha16": "8bced20e83885dd7",
-        "ctok": 5538
-      },
-      "total_ctok": 9086
-    },
-    "long_form_anchors_lt75_pf8192": {
-      "anchor_a": {
-        "sha16": "70aab87fe7102205",
-        "ctok": 3675
-      },
-      "anchor_b": {
-        "sha16": "782526bb7d444b8d",
-        "ctok": 5263
-      },
-      "total_ctok": 8938
+      "note": "Exact 3/3 match on Unsloth BARE pf4096 (matches Stock v0.2.26 BARE 3/3)"
     }
   },
   "licenses": {
     "recipe_repo": "MIT (LICENSE)",
     "engine_upstream_and_patches": "MIT (Niko1221/Strata)",
     "third_party_json_copy": "MIT (THIRD_PARTY_MIT_LLAMAMPERE.md \u2014 Copyright (c) 2023-2026 The ggml authors; Copyright (c) 2026 llamAmpere contributors)",
-    "model_weights": "Apache-2.0 (Qwen4-35B-A3B; not redistributed in this repository)"
+    "model_weights": "Apache-2.0 (Qwen4-35B-A3B & ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF; not redistributed in this repository)"
   }
 }

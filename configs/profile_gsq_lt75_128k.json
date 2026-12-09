@@ -1,0 +1,42 @@
+{
+  "name": "profile_gsq_lt75_128k",
+  "description": "Primary recommended solo profile on RX 7900 XTX (24 GiB): ISTA-DASLab GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP, full 128K (131,072) all-VRAM INT8 KV, 10,240/10,240 resident experts, 1-env 75-row hipBLASLt tuning, and >5.2 GiB free VRAM headroom.",
+  "env": {
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+  },
+  "cli_args": [
+    "serve",
+    "--pack", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple",
+    "--native", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--native-dense-gguf", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--ple-gguf", "$MODEL_DIR/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "--expert-profile", "$MODEL_DIR/expert-profile-40x256.bin",
+    "--expert-cache", "10240",
+    "--max-context", "131072",
+    "--kv", "int8",
+    "--kv-resident", "131072",
+    "--vram-reserve-mib", "1536",
+    "--ple-io", "direct",
+    "--prefill", "8192",
+    "--mtp", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/mtp-gsq-dec7-q4_0-dvocab",
+    "--spec", "7",
+    "--spec-min-p", "0.50",
+    "--lookup-chain", "4",
+    "--host", "127.0.0.1",
+    "--port", "8080"
+  ],
+  "expected_vram_free_mib": {
+    "min_adl_during_run": 5270
+  },
+  "measured_reference": {
+    "n3_cur_mean_dec_tok_s": 257.4,
+    "n3_p18k_dec_tok_s": 396.4,
+    "n3_pp18k_to_pp45k_tok_s": "3668.4-3846.1",
+    "solo_68k_coding_dec_tok_s": 295.6,
+    "solo_46k_doc_audit_dec_tok_s": 272.2,
+    "oos_4turn_28k_to_77k_coding_dec_tok_s_p050_vs_p035": "215.7 vs 216.3",
+    "power_limit_disclosure": "+15% AMD PL (~370-410 W sustained / 441-449 W peak)",
+    "expert_evictions": 0,
+    "tdrs": 0
+  }
+}

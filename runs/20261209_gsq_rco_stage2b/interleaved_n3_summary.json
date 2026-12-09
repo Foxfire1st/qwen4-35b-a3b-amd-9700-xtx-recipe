@@ -1,0 +1,2289 @@
+{
+  "mtp_rounds": [
+    {
+      "arm": "gsq_before_lt75_dec5",
+      "rep": 1,
+      "exe": "strata-stage2a.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8150,
+        "reused": 0,
+        "read": 8150,
+        "pp_ms": 2437,
+        "pp_tps": 3344.8,
+        "ctok": 16,
+        "dec_ms": 85,
+        "dec_tps": 188.1,
+        "acc": 9,
+        "prop": 23,
+        "acc_rate": 0.3913,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 141,
+        "pp_tps": 473.7,
+        "ctok": 128,
+        "dec_ms": 534,
+        "dec_tps": 239.5,
+        "acc": 75,
+        "prop": 128,
+        "acc_rate": 0.5859,
+        "rounds": 53,
+        "avg_tok_per_round": 2.415,
+        "avg_acc_len": 1.415
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5084,
+        "pp_tps": 3573.0,
+        "ctok": 101,
+        "dec_ms": 312,
+        "dec_tps": 323.4,
+        "acc": 75,
+        "prop": 99,
+        "acc_rate": 0.7576,
+        "rounds": 26,
+        "avg_tok_per_round": 3.885,
+        "avg_acc_len": 2.885,
+        "sha12": "c96f82ad28d0"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6349,
+        "pp_tps": 3774.2,
+        "ctok": 1006,
+        "dec_ms": 4094,
+        "dec_tps": 245.73,
+        "acc": 625,
+        "prop": 1062,
+        "acc_rate": 0.5885,
+        "rounds": 381,
+        "avg_tok_per_round": 2.64,
+        "avg_acc_len": 1.64,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11799,
+        "pp_tps": 3845.2,
+        "ctok": 1006,
+        "dec_ms": 5068,
+        "dec_tps": 198.5,
+        "acc": 534,
+        "prop": 1103,
+        "acc_rate": 0.4841,
+        "rounds": 472,
+        "avg_tok_per_round": 2.131,
+        "avg_acc_len": 1.131,
+        "segments": 2
+      },
+      "cur_mean_tps": 222.12,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.359,
+        "avg_acc_len": 1.359,
+        "acc_rate": 0.5353
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 274684,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 0.0,
+        "priv_gib": 0.0
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 373.0,
+        "max_power_w": 418.0,
+        "med_gfx_clk_mhz": 2879.0,
+        "peak_junc_c": 86.0,
+        "min_free_vram_mib": 5916.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_lt75_dec5",
+      "rep": 1,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8139,
+        "reused": 0,
+        "read": 8139,
+        "pp_ms": 2402,
+        "pp_tps": 3388.6,
+        "ctok": 16,
+        "dec_ms": 84,
+        "dec_tps": 190.6,
+        "acc": 9,
+        "prop": 22,
+        "acc_rate": 0.4091,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 134,
+        "pp_tps": 500.0,
+        "ctok": 128,
+        "dec_ms": 564,
+        "dec_tps": 226.9,
+        "acc": 70,
+        "prop": 123,
+        "acc_rate": 0.5691,
+        "rounds": 58,
+        "avg_tok_per_round": 2.207,
+        "avg_acc_len": 1.207
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4957,
+        "pp_tps": 3664.5,
+        "ctok": 127,
+        "dec_ms": 367,
+        "dec_tps": 346.1,
+        "acc": 94,
+        "prop": 124,
+        "acc_rate": 0.7581,
+        "rounds": 33,
+        "avg_tok_per_round": 3.848,
+        "avg_acc_len": 2.848,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6270,
+        "pp_tps": 3821.7,
+        "ctok": 1006,
+        "dec_ms": 3739,
+        "dec_tps": 269.06,
+        "acc": 652,
+        "prop": 997,
+        "acc_rate": 0.654,
+        "rounds": 354,
+        "avg_tok_per_round": 2.842,
+        "avg_acc_len": 1.842,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11846,
+        "pp_tps": 3829.8,
+        "ctok": 1006,
+        "dec_ms": 4540,
+        "dec_tps": 221.59,
+        "acc": 574,
+        "prop": 990,
+        "acc_rate": 0.5798,
+        "rounds": 432,
+        "avg_tok_per_round": 2.329,
+        "avg_acc_len": 1.329,
+        "segments": 2
+      },
+      "cur_mean_tps": 245.32,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.56,
+        "avg_acc_len": 1.56,
+        "acc_rate": 0.617
+      },
+      "long_form_anchors_r1": {
+        "full_p1": {
+          "sha16": "8e46db5ee4495e3d",
+          "wall_s": 11.56,
+          "ptok": 23962,
+          "reused": 0,
+          "read": 23962,
+          "pp_ms": 6094,
+          "pp_tps": 3932.1,
+          "ctok": 1313,
+          "dec_ms": 5230,
+          "dec_tps": 251.1,
+          "acc": 806,
+          "prop": 1263,
+          "acc_rate": 0.6382,
+          "rounds": 507,
+          "avg_tok_per_round": 2.59,
+          "avg_acc_len": 1.59
+        },
+        "full_p2": {
+          "sha16": "cca5b64a4f064a99",
+          "wall_s": 28.65,
+          "ptok": 45368,
+          "reused": 0,
+          "read": 45368,
+          "pp_ms": 11834,
+          "pp_tps": 3833.8,
+          "ctok": 3662,
+          "dec_ms": 16554,
+          "dec_tps": 221.2,
+          "acc": 2139,
+          "prop": 3940,
+          "acc_rate": 0.5429,
+          "rounds": 1523,
+          "avg_tok_per_round": 2.404,
+          "avg_acc_len": 1.404
+        }
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 243089,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.14,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 32,
+        "n_active": 31,
+        "med_power_w": 374.0,
+        "max_power_w": 436.0,
+        "med_gfx_clk_mhz": 2862.0,
+        "peak_junc_c": 91.0,
+        "min_free_vram_mib": 6166.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_bare_dec5",
+      "rep": 1,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8149,
+        "reused": 0,
+        "read": 8149,
+        "pp_ms": 2602,
+        "pp_tps": 3131.4,
+        "ctok": 16,
+        "dec_ms": 73,
+        "dec_tps": 220.2,
+        "acc": 10,
+        "prop": 19,
+        "acc_rate": 0.5263,
+        "rounds": 6,
+        "avg_tok_per_round": 2.667,
+        "avg_acc_len": 1.667
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 136,
+        "pp_tps": 487.1,
+        "ctok": 128,
+        "dec_ms": 534,
+        "dec_tps": 239.8,
+        "acc": 70,
+        "prop": 102,
+        "acc_rate": 0.6863,
+        "rounds": 58,
+        "avg_tok_per_round": 2.207,
+        "avg_acc_len": 1.207
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 6069,
+        "pp_tps": 2993.0,
+        "ctok": 127,
+        "dec_ms": 401,
+        "dec_tps": 316.3,
+        "acc": 91,
+        "prop": 124,
+        "acc_rate": 0.7339,
+        "rounds": 36,
+        "avg_tok_per_round": 3.528,
+        "avg_acc_len": 2.528,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 7721,
+        "pp_tps": 3103.6,
+        "ctok": 913,
+        "dec_ms": 3420,
+        "dec_tps": 266.96,
+        "acc": 597,
+        "prop": 989,
+        "acc_rate": 0.6036,
+        "rounds": 316,
+        "avg_tok_per_round": 2.889,
+        "avg_acc_len": 1.889,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 14596,
+        "pp_tps": 3108.2,
+        "ctok": 1006,
+        "dec_ms": 4647,
+        "dec_tps": 216.48,
+        "acc": 581,
+        "prop": 1126,
+        "acc_rate": 0.516,
+        "rounds": 425,
+        "avg_tok_per_round": 2.367,
+        "avg_acc_len": 1.367,
+        "segments": 2
+      },
+      "cur_mean_tps": 241.72,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.59,
+        "avg_acc_len": 1.59,
+        "acc_rate": 0.557
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8930,
+        "ple_probe_rows_s": 301629,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": []
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.14,
+        "priv_gib": 27.26
+      },
+      "telemetry": {
+        "n_samples": 17,
+        "n_active": 16,
+        "med_power_w": 386.0,
+        "max_power_w": 433.0,
+        "med_gfx_clk_mhz": 2834.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6325.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_lt75_dec7",
+      "rep": 1,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-gsq-dec7-q4_0-dvocab",
+      "spec_min_p": 0.5,
+      "pp8192": {
+        "ptok": 8165,
+        "reused": 0,
+        "read": 8165,
+        "pp_ms": 2390,
+        "pp_tps": 3417.0,
+        "ctok": 16,
+        "dec_ms": 54,
+        "dec_tps": 295.7,
+        "acc": 12,
+        "prop": 16,
+        "acc_rate": 0.75,
+        "rounds": 4,
+        "avg_tok_per_round": 4.0,
+        "avg_acc_len": 3.0
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 137,
+        "pp_tps": 487.5,
+        "ctok": 128,
+        "dec_ms": 602,
+        "dec_tps": 212.5,
+        "acc": 66,
+        "prop": 121,
+        "acc_rate": 0.5455,
+        "rounds": 62,
+        "avg_tok_per_round": 2.065,
+        "avg_acc_len": 1.065
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4952,
+        "pp_tps": 3668.4,
+        "ctok": 127,
+        "dec_ms": 306,
+        "dec_tps": 415.5,
+        "acc": 103,
+        "prop": 126,
+        "acc_rate": 0.8175,
+        "rounds": 24,
+        "avg_tok_per_round": 5.292,
+        "avg_acc_len": 4.292,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6264,
+        "pp_tps": 3825.6,
+        "ctok": 1006,
+        "dec_ms": 3371,
+        "dec_tps": 298.43,
+        "acc": 721,
+        "prop": 1117,
+        "acc_rate": 0.6455,
+        "rounds": 285,
+        "avg_tok_per_round": 3.53,
+        "avg_acc_len": 2.53,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11822,
+        "pp_tps": 3837.5,
+        "ctok": 1006,
+        "dec_ms": 4704,
+        "dec_tps": 213.86,
+        "acc": 606,
+        "prop": 1263,
+        "acc_rate": 0.4798,
+        "rounds": 400,
+        "avg_tok_per_round": 2.515,
+        "avg_acc_len": 1.515,
+        "segments": 2
+      },
+      "cur_mean_tps": 256.14,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.937,
+        "avg_acc_len": 1.937,
+        "acc_rate": 0.5576
+      },
+      "long_form_anchors_r1": {
+        "full_p1": {
+          "sha16": "77da6e6162085464",
+          "wall_s": 12.6,
+          "ptok": 23962,
+          "reused": 0,
+          "read": 23962,
+          "pp_ms": 6008,
+          "pp_tps": 3988.3,
+          "ctok": 1826,
+          "dec_ms": 6315,
+          "dec_tps": 289.1,
+          "acc": 1266,
+          "prop": 1957,
+          "acc_rate": 0.6469,
+          "rounds": 560,
+          "avg_tok_per_round": 3.261,
+          "avg_acc_len": 2.261
+        },
+        "full_p2": {
+          "sha16": "3d855ffd92ba35ae",
+          "wall_s": 38.7,
+          "ptok": 45368,
+          "pp_ms": 11765,
+          "pp_tps": 3856.1,
+          "ctok": 6126,
+          "dec_ms": 26654,
+          "dec_tps": 229.83,
+          "acc": 3862,
+          "prop": 7818,
+          "acc_rate": 0.494,
+          "rounds": 2264,
+          "avg_tok_per_round": 2.706,
+          "avg_acc_len": 1.706,
+          "segments": 2
+        }
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 274785,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.13,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 36,
+        "n_active": 36,
+        "med_power_w": 387.5,
+        "max_power_w": 434.0,
+        "med_gfx_clk_mhz": 2888.0,
+        "peak_junc_c": 91.0,
+        "min_free_vram_mib": 6033.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "unsloth_after_lt75_dec5",
+      "rep": 1,
+      "exe": "strata.exe",
+      "model_kind": "unsloth",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8200,
+        "reused": 0,
+        "read": 8200,
+        "pp_ms": 2565,
+        "pp_tps": 3196.4,
+        "ctok": 16,
+        "dec_ms": 82,
+        "dec_tps": 196.1,
+        "acc": 9,
+        "prop": 24,
+        "acc_rate": 0.375,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 68,
+        "reused": 0,
+        "read": 68,
+        "pp_ms": 132,
+        "pp_tps": 513.4,
+        "ctok": 128,
+        "dec_ms": 586,
+        "dec_tps": 218.2,
+        "acc": 68,
+        "prop": 128,
+        "acc_rate": 0.5312,
+        "rounds": 60,
+        "avg_tok_per_round": 2.133,
+        "avg_acc_len": 1.133
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4766,
+        "pp_tps": 3811.4,
+        "ctok": 206,
+        "dec_ms": 532,
+        "dec_tps": 387.1,
+        "acc": 159,
+        "prop": 194,
+        "acc_rate": 0.8196,
+        "rounds": 47,
+        "avg_tok_per_round": 4.383,
+        "avg_acc_len": 3.383,
+        "sha12": "a1b3dfaa02f6"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6058,
+        "pp_tps": 3955.5,
+        "ctok": 1006,
+        "dec_ms": 3929,
+        "dec_tps": 256.04,
+        "acc": 627,
+        "prop": 1010,
+        "acc_rate": 0.6208,
+        "rounds": 379,
+        "avg_tok_per_round": 2.654,
+        "avg_acc_len": 1.654,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11456,
+        "pp_tps": 3960.0,
+        "ctok": 1006,
+        "dec_ms": 5080,
+        "dec_tps": 198.03,
+        "acc": 524,
+        "prop": 1036,
+        "acc_rate": 0.5058,
+        "rounds": 482,
+        "avg_tok_per_round": 2.087,
+        "avg_acc_len": 1.087,
+        "segments": 2
+      },
+      "cur_mean_tps": 227.04,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.337,
+        "avg_acc_len": 1.337,
+        "acc_rate": 0.5626
+      },
+      "long_form_anchors_r1": {
+        "full_p1": {
+          "sha16": "05462f7de0259b46",
+          "wall_s": 14.24,
+          "ptok": 23962,
+          "reused": 0,
+          "read": 23962,
+          "pp_ms": 5917,
+          "pp_tps": 4049.8,
+          "ctok": 2290,
+          "dec_ms": 8094,
+          "dec_tps": 282.9,
+          "acc": 1527,
+          "prop": 2283,
+          "acc_rate": 0.6689,
+          "rounds": 763,
+          "avg_tok_per_round": 3.001,
+          "avg_acc_len": 2.001
+        },
+        "full_p2": {
+          "sha16": "6e001e844bcdf7ca",
+          "wall_s": 26.49,
+          "ptok": 45368,
+          "reused": 0,
+          "read": 45368,
+          "pp_ms": 11506,
+          "pp_tps": 3943.1,
+          "ctok": 3787,
+          "dec_ms": 14742,
+          "dec_tps": 256.9,
+          "acc": 2444,
+          "prop": 3946,
+          "acc_rate": 0.6194,
+          "rounds": 1343,
+          "avg_tok_per_round": 2.82,
+          "avg_acc_len": 1.82
+        }
+      },
+      "meta": {
+        "startup_vram_free_mib": 3258,
+        "ple_probe_rows_s": 189962,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 13.88,
+        "priv_gib": 30.24
+      },
+      "telemetry": {
+        "n_samples": 32,
+        "n_active": 32,
+        "med_power_w": 386.5,
+        "max_power_w": 449.0,
+        "med_gfx_clk_mhz": 2850.0,
+        "peak_junc_c": 93.0,
+        "min_free_vram_mib": 3971.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "unsloth_after_lt75_dec5",
+      "rep": 2,
+      "exe": "strata.exe",
+      "model_kind": "unsloth",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8193,
+        "reused": 0,
+        "read": 8193,
+        "pp_ms": 2347,
+        "pp_tps": 3490.8,
+        "ctok": 16,
+        "dec_ms": 80,
+        "dec_tps": 199.6,
+        "acc": 9,
+        "prop": 20,
+        "acc_rate": 0.45,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 68,
+        "reused": 0,
+        "read": 68,
+        "pp_ms": 133,
+        "pp_tps": 511.6,
+        "ctok": 128,
+        "dec_ms": 628,
+        "dec_tps": 203.7,
+        "acc": 63,
+        "prop": 125,
+        "acc_rate": 0.504,
+        "rounds": 65,
+        "avg_tok_per_round": 1.969,
+        "avg_acc_len": 0.969
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4758,
+        "pp_tps": 3817.3,
+        "ctok": 206,
+        "dec_ms": 541,
+        "dec_tps": 380.4,
+        "acc": 156,
+        "prop": 184,
+        "acc_rate": 0.8478,
+        "rounds": 50,
+        "avg_tok_per_round": 4.12,
+        "avg_acc_len": 3.12,
+        "sha12": "a1b3dfaa02f6"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6098,
+        "pp_tps": 3929.4,
+        "ctok": 1006,
+        "dec_ms": 3951,
+        "dec_tps": 254.62,
+        "acc": 627,
+        "prop": 1000,
+        "acc_rate": 0.627,
+        "rounds": 379,
+        "avg_tok_per_round": 2.654,
+        "avg_acc_len": 1.654,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11487,
+        "pp_tps": 3949.5,
+        "ctok": 1006,
+        "dec_ms": 5029,
+        "dec_tps": 200.04,
+        "acc": 529,
+        "prop": 1034,
+        "acc_rate": 0.5116,
+        "rounds": 477,
+        "avg_tok_per_round": 2.109,
+        "avg_acc_len": 1.109,
+        "segments": 2
+      },
+      "cur_mean_tps": 227.33,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.35,
+        "avg_acc_len": 1.35,
+        "acc_rate": 0.5683
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 3181,
+        "ple_probe_rows_s": 209972,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 13.88,
+        "priv_gib": 30.24
+      },
+      "telemetry": {
+        "n_samples": 16,
+        "n_active": 15,
+        "med_power_w": 376.0,
+        "max_power_w": 435.0,
+        "med_gfx_clk_mhz": 2861.0,
+        "peak_junc_c": 90.0,
+        "min_free_vram_mib": 3976.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_lt75_dec7",
+      "rep": 2,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-gsq-dec7-q4_0-dvocab",
+      "spec_min_p": 0.5,
+      "pp8192": {
+        "ptok": 8166,
+        "reused": 0,
+        "read": 8166,
+        "pp_ms": 2375,
+        "pp_tps": 3437.7,
+        "ctok": 16,
+        "dec_ms": 51,
+        "dec_tps": 314.1,
+        "acc": 12,
+        "prop": 14,
+        "acc_rate": 0.8571,
+        "rounds": 4,
+        "avg_tok_per_round": 4.0,
+        "avg_acc_len": 3.0
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 137,
+        "pp_tps": 490.1,
+        "ctok": 128,
+        "dec_ms": 520,
+        "dec_tps": 246.2,
+        "acc": 79,
+        "prop": 146,
+        "acc_rate": 0.5411,
+        "rounds": 49,
+        "avg_tok_per_round": 2.612,
+        "avg_acc_len": 1.612
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4927,
+        "pp_tps": 3686.7,
+        "ctok": 127,
+        "dec_ms": 320,
+        "dec_tps": 396.4,
+        "acc": 101,
+        "prop": 128,
+        "acc_rate": 0.7891,
+        "rounds": 26,
+        "avg_tok_per_round": 4.885,
+        "avg_acc_len": 3.885,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6260,
+        "pp_tps": 3827.8,
+        "ctok": 1006,
+        "dec_ms": 3308,
+        "dec_tps": 304.11,
+        "acc": 714,
+        "prop": 1062,
+        "acc_rate": 0.6723,
+        "rounds": 292,
+        "avg_tok_per_round": 3.445,
+        "avg_acc_len": 2.445,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11773,
+        "pp_tps": 3853.7,
+        "ctok": 1006,
+        "dec_ms": 4620,
+        "dec_tps": 217.75,
+        "acc": 602,
+        "prop": 1211,
+        "acc_rate": 0.4971,
+        "rounds": 404,
+        "avg_tok_per_round": 2.49,
+        "avg_acc_len": 1.49,
+        "segments": 2
+      },
+      "cur_mean_tps": 260.93,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.891,
+        "avg_acc_len": 1.891,
+        "acc_rate": 0.579
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 281649,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.14,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 369.0,
+        "max_power_w": 442.0,
+        "med_gfx_clk_mhz": 2844.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6328.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_bare_dec5",
+      "rep": 2,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8167,
+        "reused": 0,
+        "read": 8167,
+        "pp_ms": 2560,
+        "pp_tps": 3190.7,
+        "ctok": 16,
+        "dec_ms": 73,
+        "dec_tps": 220.4,
+        "acc": 10,
+        "prop": 20,
+        "acc_rate": 0.5,
+        "rounds": 6,
+        "avg_tok_per_round": 2.667,
+        "avg_acc_len": 1.667
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 142,
+        "pp_tps": 464.0,
+        "ctok": 128,
+        "dec_ms": 544,
+        "dec_tps": 235.4,
+        "acc": 72,
+        "prop": 107,
+        "acc_rate": 0.6729,
+        "rounds": 56,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 6043,
+        "pp_tps": 3005.8,
+        "ctok": 127,
+        "dec_ms": 376,
+        "dec_tps": 337.8,
+        "acc": 93,
+        "prop": 123,
+        "acc_rate": 0.7561,
+        "rounds": 34,
+        "avg_tok_per_round": 3.735,
+        "avg_acc_len": 2.735,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 7717,
+        "pp_tps": 3105.1,
+        "ctok": 1000,
+        "dec_ms": 3900,
+        "dec_tps": 256.41,
+        "acc": 635,
+        "prop": 1051,
+        "acc_rate": 0.6042,
+        "rounds": 365,
+        "avg_tok_per_round": 2.74,
+        "avg_acc_len": 1.74,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 14573,
+        "pp_tps": 3113.1,
+        "ctok": 1006,
+        "dec_ms": 4972,
+        "dec_tps": 202.33,
+        "acc": 535,
+        "prop": 1030,
+        "acc_rate": 0.5194,
+        "rounds": 471,
+        "avg_tok_per_round": 2.136,
+        "avg_acc_len": 1.136,
+        "segments": 2
+      },
+      "cur_mean_tps": 229.37,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.4,
+        "avg_acc_len": 1.4,
+        "acc_rate": 0.5622
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8930,
+        "ple_probe_rows_s": 285153,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": []
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.14,
+        "priv_gib": 27.26
+      },
+      "telemetry": {
+        "n_samples": 18,
+        "n_active": 16,
+        "med_power_w": 384.5,
+        "max_power_w": 443.0,
+        "med_gfx_clk_mhz": 2841.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6321.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_lt75_dec5",
+      "rep": 2,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8166,
+        "reused": 0,
+        "read": 8166,
+        "pp_ms": 2380,
+        "pp_tps": 3430.7,
+        "ctok": 16,
+        "dec_ms": 81,
+        "dec_tps": 198.3,
+        "acc": 9,
+        "prop": 21,
+        "acc_rate": 0.4286,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 140,
+        "pp_tps": 477.0,
+        "ctok": 128,
+        "dec_ms": 543,
+        "dec_tps": 235.7,
+        "acc": 74,
+        "prop": 129,
+        "acc_rate": 0.5736,
+        "rounds": 54,
+        "avg_tok_per_round": 2.37,
+        "avg_acc_len": 1.37
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4959,
+        "pp_tps": 3662.5,
+        "ctok": 127,
+        "dec_ms": 367,
+        "dec_tps": 345.6,
+        "acc": 94,
+        "prop": 125,
+        "acc_rate": 0.752,
+        "rounds": 33,
+        "avg_tok_per_round": 3.848,
+        "avg_acc_len": 2.848,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6258,
+        "pp_tps": 3828.9,
+        "ctok": 895,
+        "dec_ms": 3521,
+        "dec_tps": 254.19,
+        "acc": 556,
+        "prop": 898,
+        "acc_rate": 0.6192,
+        "rounds": 339,
+        "avg_tok_per_round": 2.64,
+        "avg_acc_len": 1.64,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 12128,
+        "pp_tps": 3740.9,
+        "ctok": 1006,
+        "dec_ms": 4631,
+        "dec_tps": 217.23,
+        "acc": 578,
+        "prop": 1010,
+        "acc_rate": 0.5723,
+        "rounds": 428,
+        "avg_tok_per_round": 2.35,
+        "avg_acc_len": 1.35,
+        "segments": 2
+      },
+      "cur_mean_tps": 235.71,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.478,
+        "avg_acc_len": 1.478,
+        "acc_rate": 0.5943
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 249828,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.13,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 13,
+        "n_active": 12,
+        "med_power_w": 363.5,
+        "max_power_w": 402.0,
+        "med_gfx_clk_mhz": 2840.0,
+        "peak_junc_c": 84.0,
+        "min_free_vram_mib": 6321.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_before_lt75_dec5",
+      "rep": 2,
+      "exe": "strata-stage2a.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8178,
+        "reused": 0,
+        "read": 8178,
+        "pp_ms": 2384,
+        "pp_tps": 3429.9,
+        "ctok": 16,
+        "dec_ms": 73,
+        "dec_tps": 220.2,
+        "acc": 10,
+        "prop": 19,
+        "acc_rate": 0.5263,
+        "rounds": 6,
+        "avg_tok_per_round": 2.667,
+        "avg_acc_len": 1.667
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 139,
+        "pp_tps": 483.5,
+        "ctok": 128,
+        "dec_ms": 493,
+        "dec_tps": 259.4,
+        "acc": 77,
+        "prop": 108,
+        "acc_rate": 0.713,
+        "rounds": 51,
+        "avg_tok_per_round": 2.51,
+        "avg_acc_len": 1.51
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4964,
+        "pp_tps": 3659.2,
+        "ctok": 101,
+        "dec_ms": 299,
+        "dec_tps": 338.2,
+        "acc": 75,
+        "prop": 90,
+        "acc_rate": 0.8333,
+        "rounds": 26,
+        "avg_tok_per_round": 3.885,
+        "avg_acc_len": 2.885,
+        "sha12": "c96f82ad28d0"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6284,
+        "pp_tps": 3813.1,
+        "ctok": 923,
+        "dec_ms": 3367,
+        "dec_tps": 274.13,
+        "acc": 613,
+        "prop": 937,
+        "acc_rate": 0.6542,
+        "rounds": 310,
+        "avg_tok_per_round": 2.977,
+        "avg_acc_len": 1.977,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11841,
+        "pp_tps": 3831.4,
+        "ctok": 1006,
+        "dec_ms": 4970,
+        "dec_tps": 202.41,
+        "acc": 540,
+        "prop": 1086,
+        "acc_rate": 0.4972,
+        "rounds": 466,
+        "avg_tok_per_round": 2.159,
+        "avg_acc_len": 1.159,
+        "segments": 2
+      },
+      "cur_mean_tps": 238.27,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.486,
+        "avg_acc_len": 1.486,
+        "acc_rate": 0.5699
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 288597,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 0.0,
+        "priv_gib": 0.0
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 365.0,
+        "max_power_w": 413.0,
+        "med_gfx_clk_mhz": 2856.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6319.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_before_lt75_dec5",
+      "rep": 3,
+      "exe": "strata-stage2a.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8185,
+        "reused": 0,
+        "read": 8185,
+        "pp_ms": 2384,
+        "pp_tps": 3433.1,
+        "ctok": 16,
+        "dec_ms": 73,
+        "dec_tps": 219.9,
+        "acc": 10,
+        "prop": 19,
+        "acc_rate": 0.5263,
+        "rounds": 6,
+        "avg_tok_per_round": 2.667,
+        "avg_acc_len": 1.667
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 137,
+        "pp_tps": 489.5,
+        "ctok": 128,
+        "dec_ms": 486,
+        "dec_tps": 263.2,
+        "acc": 79,
+        "prop": 113,
+        "acc_rate": 0.6991,
+        "rounds": 49,
+        "avg_tok_per_round": 2.612,
+        "avg_acc_len": 1.612
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5028,
+        "pp_tps": 3612.4,
+        "ctok": 101,
+        "dec_ms": 301,
+        "dec_tps": 335.4,
+        "acc": 74,
+        "prop": 90,
+        "acc_rate": 0.8222,
+        "rounds": 27,
+        "avg_tok_per_round": 3.741,
+        "avg_acc_len": 2.741,
+        "sha12": "c96f82ad28d0"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6302,
+        "pp_tps": 3802.0,
+        "ctok": 908,
+        "dec_ms": 3295,
+        "dec_tps": 275.57,
+        "acc": 608,
+        "prop": 938,
+        "acc_rate": 0.6482,
+        "rounds": 300,
+        "avg_tok_per_round": 3.027,
+        "avg_acc_len": 2.027,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11839,
+        "pp_tps": 3832.1,
+        "ctok": 1006,
+        "dec_ms": 4737,
+        "dec_tps": 212.37,
+        "acc": 570,
+        "prop": 1069,
+        "acc_rate": 0.5332,
+        "rounds": 436,
+        "avg_tok_per_round": 2.307,
+        "avg_acc_len": 1.307,
+        "segments": 2
+      },
+      "cur_mean_tps": 243.97,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.601,
+        "avg_acc_len": 1.601,
+        "acc_rate": 0.5869
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 260860,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 0.0,
+        "priv_gib": 0.0
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 370.0,
+        "max_power_w": 427.0,
+        "med_gfx_clk_mhz": 2873.0,
+        "peak_junc_c": 88.0,
+        "min_free_vram_mib": 6316.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_lt75_dec5",
+      "rep": 3,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8212,
+        "reused": 0,
+        "read": 8212,
+        "pp_ms": 2544,
+        "pp_tps": 3227.7,
+        "ctok": 16,
+        "dec_ms": 72,
+        "dec_tps": 222.8,
+        "acc": 10,
+        "prop": 19,
+        "acc_rate": 0.5263,
+        "rounds": 6,
+        "avg_tok_per_round": 2.667,
+        "avg_acc_len": 1.667
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 150,
+        "pp_tps": 446.5,
+        "ctok": 128,
+        "dec_ms": 574,
+        "dec_tps": 223.2,
+        "acc": 71,
+        "prop": 140,
+        "acc_rate": 0.5071,
+        "rounds": 57,
+        "avg_tok_per_round": 2.246,
+        "avg_acc_len": 1.246
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4972,
+        "pp_tps": 3653.2,
+        "ctok": 127,
+        "dec_ms": 374,
+        "dec_tps": 339.6,
+        "acc": 93,
+        "prop": 121,
+        "acc_rate": 0.7686,
+        "rounds": 34,
+        "avg_tok_per_round": 3.735,
+        "avg_acc_len": 2.735,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6230,
+        "pp_tps": 3846.0,
+        "ctok": 1006,
+        "dec_ms": 3721,
+        "dec_tps": 270.36,
+        "acc": 659,
+        "prop": 1012,
+        "acc_rate": 0.6512,
+        "rounds": 347,
+        "avg_tok_per_round": 2.899,
+        "avg_acc_len": 1.899,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11800,
+        "pp_tps": 3844.7,
+        "ctok": 1006,
+        "dec_ms": 4668,
+        "dec_tps": 215.51,
+        "acc": 570,
+        "prop": 1031,
+        "acc_rate": 0.5529,
+        "rounds": 436,
+        "avg_tok_per_round": 2.307,
+        "avg_acc_len": 1.307,
+        "segments": 2
+      },
+      "cur_mean_tps": 242.94,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.57,
+        "avg_acc_len": 1.57,
+        "acc_rate": 0.6016
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 262000,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.14,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 374.0,
+        "max_power_w": 429.0,
+        "med_gfx_clk_mhz": 2852.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6381.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_bare_dec5",
+      "rep": 3,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8168,
+        "reused": 0,
+        "read": 8168,
+        "pp_ms": 2588,
+        "pp_tps": 3155.6,
+        "ctok": 16,
+        "dec_ms": 81,
+        "dec_tps": 197.1,
+        "acc": 9,
+        "prop": 22,
+        "acc_rate": 0.4091,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 143,
+        "pp_tps": 461.1,
+        "ctok": 128,
+        "dec_ms": 510,
+        "dec_tps": 250.9,
+        "acc": 78,
+        "prop": 135,
+        "acc_rate": 0.5778,
+        "rounds": 50,
+        "avg_tok_per_round": 2.56,
+        "avg_acc_len": 1.56
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 6084,
+        "pp_tps": 2985.4,
+        "ctok": 127,
+        "dec_ms": 399,
+        "dec_tps": 318.7,
+        "acc": 92,
+        "prop": 129,
+        "acc_rate": 0.7132,
+        "rounds": 35,
+        "avg_tok_per_round": 3.629,
+        "avg_acc_len": 2.629,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 7922,
+        "pp_tps": 3024.9,
+        "ctok": 959,
+        "dec_ms": 3779,
+        "dec_tps": 253.77,
+        "acc": 608,
+        "prop": 994,
+        "acc_rate": 0.6117,
+        "rounds": 351,
+        "avg_tok_per_round": 2.732,
+        "avg_acc_len": 1.732,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 14611,
+        "pp_tps": 3105.1,
+        "ctok": 1006,
+        "dec_ms": 4886,
+        "dec_tps": 205.89,
+        "acc": 537,
+        "prop": 1023,
+        "acc_rate": 0.5249,
+        "rounds": 469,
+        "avg_tok_per_round": 2.145,
+        "avg_acc_len": 1.145,
+        "segments": 2
+      },
+      "cur_mean_tps": 229.83,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.396,
+        "avg_acc_len": 1.396,
+        "acc_rate": 0.5677
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8930,
+        "ple_probe_rows_s": 293633,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": []
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.14,
+        "priv_gib": 27.26
+      },
+      "telemetry": {
+        "n_samples": 18,
+        "n_active": 17,
+        "med_power_w": 391.0,
+        "max_power_w": 426.0,
+        "med_gfx_clk_mhz": 2825.0,
+        "peak_junc_c": 88.0,
+        "min_free_vram_mib": 6316.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_lt75_dec7",
+      "rep": 3,
+      "exe": "strata.exe",
+      "model_kind": "gsq",
+      "mtp_dir": "mtp-gsq-dec7-q4_0-dvocab",
+      "spec_min_p": 0.5,
+      "pp8192": {
+        "ptok": 8183,
+        "reused": 0,
+        "read": 8183,
+        "pp_ms": 2397,
+        "pp_tps": 3414.1,
+        "ctok": 16,
+        "dec_ms": 66,
+        "dec_tps": 241.0,
+        "acc": 11,
+        "prop": 18,
+        "acc_rate": 0.6111,
+        "rounds": 5,
+        "avg_tok_per_round": 3.2,
+        "avg_acc_len": 2.2
+      },
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 131,
+        "pp_tps": 510.4,
+        "ctok": 128,
+        "dec_ms": 503,
+        "dec_tps": 254.6,
+        "acc": 77,
+        "prop": 121,
+        "acc_rate": 0.6364,
+        "rounds": 51,
+        "avg_tok_per_round": 2.51,
+        "avg_acc_len": 1.51
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4960,
+        "pp_tps": 3662.3,
+        "ctok": 127,
+        "dec_ms": 341,
+        "dec_tps": 372.5,
+        "acc": 100,
+        "prop": 135,
+        "acc_rate": 0.7407,
+        "rounds": 27,
+        "avg_tok_per_round": 4.704,
+        "avg_acc_len": 3.704,
+        "sha12": "e5d78b0048e2"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6235,
+        "pp_tps": 3843.1,
+        "ctok": 956,
+        "dec_ms": 3278,
+        "dec_tps": 291.64,
+        "acc": 662,
+        "prop": 983,
+        "acc_rate": 0.6734,
+        "rounds": 294,
+        "avg_tok_per_round": 3.252,
+        "avg_acc_len": 2.252,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11796,
+        "pp_tps": 3846.1,
+        "ctok": 1006,
+        "dec_ms": 4506,
+        "dec_tps": 223.26,
+        "acc": 610,
+        "prop": 1189,
+        "acc_rate": 0.513,
+        "rounds": 396,
+        "avg_tok_per_round": 2.54,
+        "avg_acc_len": 1.54,
+        "segments": 2
+      },
+      "cur_mean_tps": 257.45,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.843,
+        "avg_acc_len": 1.843,
+        "acc_rate": 0.5856
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 281620,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.13,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 369.0,
+        "max_power_w": 438.0,
+        "med_gfx_clk_mhz": 2862.0,
+        "peak_junc_c": 88.0,
+        "min_free_vram_mib": 6321.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "unsloth_after_lt75_dec5",
+      "rep": 3,
+      "exe": "strata.exe",
+      "model_kind": "unsloth",
+      "mtp_dir": "mtp-rt-q4_0-dvocab",
+      "spec_min_p": 0.35,
+      "pp8192": {
+        "ptok": 8187,
+        "reused": 0,
+        "read": 8187,
+        "pp_ms": 2380,
+        "pp_tps": 3439.2,
+        "ctok": 16,
+        "dec_ms": 76,
+        "dec_tps": 211.1,
+        "acc": 9,
+        "prop": 17,
+        "acc_rate": 0.5294,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 68,
+        "reused": 0,
+        "read": 68,
+        "pp_ms": 141,
+        "pp_tps": 483.1,
+        "ctok": 128,
+        "dec_ms": 554,
+        "dec_tps": 230.9,
+        "acc": 71,
+        "prop": 108,
+        "acc_rate": 0.6574,
+        "rounds": 57,
+        "avg_tok_per_round": 2.246,
+        "avg_acc_len": 1.246
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4822,
+        "pp_tps": 3766.9,
+        "ctok": 206,
+        "dec_ms": 560,
+        "dec_tps": 368.0,
+        "acc": 157,
+        "prop": 202,
+        "acc_rate": 0.7772,
+        "rounds": 49,
+        "avg_tok_per_round": 4.204,
+        "avg_acc_len": 3.204,
+        "sha12": "a1b3dfaa02f6"
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6150,
+        "pp_tps": 3896.3,
+        "ctok": 1006,
+        "dec_ms": 3995,
+        "dec_tps": 251.81,
+        "acc": 627,
+        "prop": 1019,
+        "acc_rate": 0.6153,
+        "rounds": 379,
+        "avg_tok_per_round": 2.654,
+        "avg_acc_len": 1.654,
+        "segments": 2
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11510,
+        "pp_tps": 3941.6,
+        "ctok": 1006,
+        "dec_ms": 5019,
+        "dec_tps": 200.44,
+        "acc": 525,
+        "prop": 1023,
+        "acc_rate": 0.5132,
+        "rounds": 481,
+        "avg_tok_per_round": 2.091,
+        "avg_acc_len": 1.091,
+        "segments": 2
+      },
+      "cur_mean_tps": 226.12,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.34,
+        "avg_acc_len": 1.34,
+        "acc_rate": 0.5642
+      },
+      "long_form_anchors_r1": null,
+      "meta": {
+        "startup_vram_free_mib": 3348,
+        "ple_probe_rows_s": 198164,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 13.88,
+        "priv_gib": 30.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 376.0,
+        "max_power_w": 434.0,
+        "med_gfx_clk_mhz": 2864.0,
+        "peak_junc_c": 89.0,
+        "min_free_vram_mib": 3981.0,
+        "max_tdrs": 0
+      }
+    }
+  ],
+  "nospec_rounds": [
+    {
+      "arm": "gsq_before_nospec",
+      "rep": 1,
+      "tg128": {
+        "ptok": 65,
+        "reused": 0,
+        "read": 65,
+        "pp_ms": 293,
+        "pp_tps": 221.9,
+        "ctok": 128,
+        "dec_ms": 827,
+        "dec_tps": 154.8,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5363,
+        "pp_tps": 3386.8,
+        "ctok": 94,
+        "dec_ms": 632,
+        "dec_tps": 148.8,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 94,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 294827,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 376.0,
+        "max_power_w": 384.0,
+        "med_gfx_clk_mhz": 2832.0,
+        "peak_junc_c": 79.0,
+        "min_free_vram_mib": 6961.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_nospec",
+      "rep": 1,
+      "tg128": {
+        "ptok": 65,
+        "reused": 0,
+        "read": 65,
+        "pp_ms": 300,
+        "pp_tps": 216.7,
+        "ctok": 128,
+        "dec_ms": 846,
+        "dec_tps": 151.3,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5311,
+        "pp_tps": 3420.3,
+        "ctok": 127,
+        "dec_ms": 857,
+        "dec_tps": 148.2,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 127,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 248538,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 357.0,
+        "max_power_w": 366.0,
+        "med_gfx_clk_mhz": 2869.0,
+        "peak_junc_c": 77.0,
+        "min_free_vram_mib": 6960.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_nospec",
+      "rep": 2,
+      "tg128": {
+        "ptok": 65,
+        "reused": 0,
+        "read": 65,
+        "pp_ms": 282,
+        "pp_tps": 230.8,
+        "ctok": 128,
+        "dec_ms": 830,
+        "dec_tps": 154.1,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5373,
+        "pp_tps": 3380.4,
+        "ctok": 127,
+        "dec_ms": 922,
+        "dec_tps": 137.8,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 127,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 272270,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 372.0,
+        "max_power_w": 386.0,
+        "med_gfx_clk_mhz": 2834.0,
+        "peak_junc_c": 78.0,
+        "min_free_vram_mib": 7020.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_before_nospec",
+      "rep": 2,
+      "tg128": {
+        "ptok": 65,
+        "reused": 0,
+        "read": 65,
+        "pp_ms": 287,
+        "pp_tps": 226.1,
+        "ctok": 128,
+        "dec_ms": 857,
+        "dec_tps": 149.3,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5305,
+        "pp_tps": 3423.8,
+        "ctok": 94,
+        "dec_ms": 627,
+        "dec_tps": 149.9,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 94,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 264227,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 382.0,
+        "max_power_w": 386.0,
+        "med_gfx_clk_mhz": 2859.0,
+        "peak_junc_c": 79.0,
+        "min_free_vram_mib": 6956.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_before_nospec",
+      "rep": 3,
+      "tg128": {
+        "ptok": 65,
+        "reused": 0,
+        "read": 65,
+        "pp_ms": 285,
+        "pp_tps": 227.8,
+        "ctok": 128,
+        "dec_ms": 832,
+        "dec_tps": 153.8,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5324,
+        "pp_tps": 3411.5,
+        "ctok": 94,
+        "dec_ms": 639,
+        "dec_tps": 147.1,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 94,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 294306,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 389.0,
+        "max_power_w": 404.0,
+        "med_gfx_clk_mhz": 2803.0,
+        "peak_junc_c": 84.0,
+        "min_free_vram_mib": 7021.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_after_nospec",
+      "rep": 3,
+      "tg128": {
+        "ptok": 65,
+        "reused": 0,
+        "read": 65,
+        "pp_ms": 280,
+        "pp_tps": 232.3,
+        "ctok": 128,
+        "dec_ms": 828,
+        "dec_tps": 154.6,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5437,
+        "pp_tps": 3340.9,
+        "ctok": 127,
+        "dec_ms": 857,
+        "dec_tps": 148.1,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 127,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 247119,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 374.0,
+        "max_power_w": 389.0,
+        "med_gfx_clk_mhz": 2870.0,
+        "peak_junc_c": 80.0,
+        "min_free_vram_mib": 7020.0,
+        "max_tdrs": 0
+      }
+    }
+  ],
+  "verify_profile_paired": {
+    "before": {
+      "1": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T1:10.44(n=22)"
+        ],
+        "stage": "T1 (n=24): GDN[ qkv gemv 0.491 conv 0.085 ab 0.115 z 0.272 rec 0.194 out-proj 0.302 plan+bell 0.027 shared+quant 0.342 waitA 0.032 VRAM hits 0.835 copy+combine 0.088 (gap) 0.027 head 0.557 hc0 norm 0.516 hc0 down 0.187 hc0 up 0.258 hc1 norm 0.031 hc1 down 0.190 hc1 up 0.250 router (proj+topk) 0.288 ] | QSA[ q8+kv-idx 0.036 k/v+norm-rope 0.111 kv+idx append 0.097 q+q-idx 0.251 scores+topk 0.066 kv-resolve 0.133 attention 0.210 gate 0.036 out-proj 0.123 plan+bell 0.009 shared+quant 0.116 waitA 0.009 VRAM hits 0.302 copy+combine 0.029 (gap) 0.008 hc0 norm 0.009 hc0 down 0.063 hc0 up 0.085 hc1 norm 0.009 hc1 down 0.064 hc1 up 0.083 router (proj+topk) 0.096 ] | total 7.03 ms"
+      },
+      "4": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T4:12.93(n=10)"
+        ],
+        "stage": "T4 (n=11): GDN[ qkv gemv 0.705 conv 0.094 ab 0.125 z 0.405 rec 0.347 out-proj 0.404 plan+bell 0.026 shared+quant 0.335 waitA 0.025 VRAM hits 1.567 copy+combine 0.101 (gap) 0.026 head 0.607 hc0 norm 0.316 hc0 down 0.266 hc0 up 0.358 hc1 norm 0.026 hc1 down 0.263 hc1 up 0.329 router (proj+topk) 0.340 ] | QSA[ q8+kv-idx 0.099 k/v+norm-rope 0.100 kv+idx append 0.116 q+q-idx 0.267 scores+topk 0.080 kv-resolve 0.119 attention 0.255 gate 0.041 out-proj 0.159 plan+bell 0.009 shared+quant 0.110 waitA 0.008 VRAM hits 0.552 copy+combine 0.032 (gap) 0.008 hc0 norm 0.018 hc0 down 0.086 hc0 up 0.117 hc1 norm 0.009 hc1 down 0.089 hc1 up 0.115 router (proj+topk) 0.111 ] | total 9.16 ms"
+      },
+      "8": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T8:15.98(n=13)"
+        ],
+        "stage": "T8 (n=14): GDN[ qkv gemv 0.955 conv 0.105 ab 0.125 z 0.511 rec 0.567 out-proj 0.553 plan+bell 0.026 shared+quant 0.383 waitA 0.025 VRAM hits 2.405 copy+combine 0.108 (gap) 0.035 head 0.754 hc0 norm 0.331 hc0 down 0.356 hc0 up 0.426 hc1 norm 0.028 hc1 down 0.358 hc1 up 0.392 router (proj+topk) 0.380 ] | QSA[ q8+kv-idx 0.125 k/v+norm-rope 0.105 kv+idx append 0.136 q+q-idx 0.348 scores+topk 0.107 kv-resolve 0.159 attention 0.391 gate 0.035 out-proj 0.197 plan+bell 0.013 shared+quant 0.125 waitA 0.008 VRAM hits 0.850 copy+combine 0.033 (gap) 0.008 hc0 norm 0.009 hc0 down 0.116 hc0 up 0.144 hc1 norm 0.010 hc1 down 0.122 hc1 up 0.135 router (proj+topk) 0.123 ] | total 12.12 ms"
+      },
+      "10": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T10:19.67(n=17)"
+        ],
+        "stage": "T10 (n=18): GDN[ qkv gemv 1.440 conv 0.103 ab 0.131 z 0.753 rec 0.657 out-proj 0.790 plan+bell 0.031 shared+quant 0.523 waitA 0.026 VRAM hits 2.772 copy+combine 0.109 (gap) 0.035 head 1.001 hc0 norm 0.436 hc0 down 0.351 hc0 up 0.755 hc1 norm 0.027 hc1 down 0.355 hc1 up 0.736 router (proj+topk) 0.404 ] | QSA[ q8+kv-idx 0.120 k/v+norm-rope 0.111 kv+idx append 0.146 q+q-idx 0.510 scores+topk 0.105 kv-resolve 0.186 attention 0.471 gate 0.038 out-proj 0.272 plan+bell 0.009 shared+quant 0.173 waitA 0.009 VRAM hits 0.985 copy+combine 0.034 (gap) 0.008 hc0 norm 0.009 hc0 down 0.116 hc0 up 0.252 hc1 norm 0.014 hc1 down 0.121 hc1 up 0.246 router (proj+topk) 0.134 ] | total 15.50 ms"
+      },
+      "16": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T16:23.69(n=25)"
+        ],
+        "stage": "T16 (n=26): GDN[ qkv gemv 1.767 conv 0.122 ab 0.138 z 0.935 rec 0.929 out-proj 1.010 plan+bell 0.031 shared+quant 0.644 waitA 0.026 VRAM hits 3.735 copy+combine 0.111 (gap) 0.035 head 1.471 hc0 norm 0.385 hc0 down 0.351 hc0 up 1.013 hc1 norm 0.028 hc1 down 0.358 hc1 up 0.981 router (proj+topk) 0.478 ] | QSA[ q8+kv-idx 0.160 k/v+norm-rope 0.142 kv+idx append 0.180 q+q-idx 0.608 scores+topk 0.137 kv-resolve 0.238 attention 0.645 gate 0.045 out-proj 0.347 plan+bell 0.009 shared+quant 0.214 waitA 0.009 VRAM hits 1.300 copy+combine 0.035 (gap) 0.008 hc0 norm 0.009 hc0 down 0.117 hc0 up 0.336 hc1 norm 0.014 hc1 down 0.121 hc1 up 0.332 router (proj+topk) 0.157 ] | total 19.71 ms"
+      }
+    },
+    "after": {
+      "1": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T1:10.63(n=22)"
+        ],
+        "stage": "T1 (n=24): GDN[ qkv gemv 0.541 conv 0.094 ab 0.120 z 0.197 rec 0.192 out-proj 0.298 plan+bell 0.032 shared+quant 0.345 waitA 0.026 VRAM hits 0.911 copy+combine 0.090 (gap) 0.027 head 0.543 hc0 norm 0.421 hc0 down 0.186 hc0 up 0.255 hc1 norm 0.026 hc1 down 0.182 hc1 up 0.248 router (proj+topk) 0.291 ] | QSA[ q8+kv-idx 0.036 k/v+norm-rope 0.110 kv+idx append 0.096 q+q-idx 0.248 scores+topk 0.070 kv-resolve 0.144 attention 0.210 gate 0.036 out-proj 0.120 plan+bell 0.014 shared+quant 0.112 waitA 0.009 VRAM hits 0.304 copy+combine 0.029 (gap) 0.008 hc0 norm 0.009 hc0 down 0.062 hc0 up 0.084 hc1 norm 0.009 hc1 down 0.064 hc1 up 0.082 router (proj+topk) 0.095 ] | total 6.98 ms"
+      },
+      "4": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T4:12.78(n=11)"
+        ],
+        "stage": "T4 (n=12): GDN[ qkv gemv 0.988 conv 0.097 ab 0.128 z 0.026 rec 0.326 out-proj 0.414 plan+bell 0.031 shared+quant 0.342 waitA 0.025 VRAM hits 1.630 copy+combine 0.094 (gap) 0.026 head 0.615 hc0 norm 0.435 hc0 down 0.262 hc0 up 0.362 hc1 norm 0.026 hc1 down 0.260 hc1 up 0.331 router (proj+topk) 0.346 ] | QSA[ q8+kv-idx 0.103 k/v+norm-rope 0.102 kv+idx append 0.118 q+q-idx 0.267 scores+topk 0.080 kv-resolve 0.123 attention 0.257 gate 0.035 out-proj 0.160 plan+bell 0.009 shared+quant 0.115 waitA 0.008 VRAM hits 0.556 copy+combine 0.031 (gap) 0.008 hc0 norm 0.009 hc0 down 0.088 hc0 up 0.125 hc1 norm 0.008 hc1 down 0.089 hc1 up 0.116 router (proj+topk) 0.110 ] | total 9.28 ms"
+      },
+      "8": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T8:16.06(n=14)"
+        ],
+        "stage": "T8 (n=15): GDN[ qkv gemv 1.337 conv 0.106 ab 0.135 z 0.026 rec 0.519 out-proj 0.554 plan+bell 0.026 shared+quant 0.384 waitA 0.025 VRAM hits 2.385 copy+combine 0.114 (gap) 0.026 head 0.754 hc0 norm 0.504 hc0 down 0.359 hc0 up 0.425 hc1 norm 0.028 hc1 down 0.356 hc1 up 0.392 router (proj+topk) 0.380 ] | QSA[ q8+kv-idx 0.125 k/v+norm-rope 0.105 kv+idx append 0.136 q+q-idx 0.347 scores+topk 0.101 kv-resolve 0.157 attention 0.393 gate 0.041 out-proj 0.201 plan+bell 0.009 shared+quant 0.126 waitA 0.008 VRAM hits 0.811 copy+combine 0.034 (gap) 0.008 hc0 norm 0.018 hc0 down 0.116 hc0 up 0.139 hc1 norm 0.010 hc1 down 0.123 hc1 up 0.137 router (proj+topk) 0.124 ] | total 12.11 ms"
+      },
+      "10": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T10:18.60(n=17)"
+        ],
+        "stage": "T10 (n=18): GDN[ qkv gemv 1.705 conv 0.107 ab 0.125 z 0.026 rec 0.594 out-proj 0.707 plan+bell 0.026 shared+quant 0.521 waitA 0.026 VRAM hits 2.663 copy+combine 0.109 (gap) 0.026 head 0.998 hc0 norm 0.364 hc0 down 0.352 hc0 up 0.763 hc1 norm 0.027 hc1 down 0.364 hc1 up 0.739 router (proj+topk) 0.411 ] | QSA[ q8+kv-idx 0.121 k/v+norm-rope 0.112 kv+idx append 0.148 q+q-idx 0.431 scores+topk 0.105 kv-resolve 0.179 attention 0.467 gate 0.037 out-proj 0.251 plan+bell 0.009 shared+quant 0.172 waitA 0.009 VRAM hits 0.912 copy+combine 0.041 (gap) 0.008 hc0 norm 0.009 hc0 down 0.122 hc0 up 0.252 hc1 norm 0.009 hc1 down 0.120 hc1 up 0.250 router (proj+topk) 0.135 ] | total 14.55 ms"
+      },
+      "16": {
+        "rc": 0,
+        "window_cost": [
+          "window cost (ms/round)   T16:23.09(n=27)"
+        ],
+        "stage": "T16 (n=28): GDN[ qkv gemv 2.523 conv 0.128 ab 0.129 z 0.025 rec 0.821 out-proj 0.981 plan+bell 0.026 shared+quant 0.648 waitA 0.026 VRAM hits 3.516 copy+combine 0.113 (gap) 0.026 head 1.469 hc0 norm 0.364 hc0 down 0.353 hc0 up 1.020 hc1 norm 0.026 hc1 down 0.366 hc1 up 0.985 router (proj+topk) 0.483 ] | QSA[ q8+kv-idx 0.162 k/v+norm-rope 0.144 kv+idx append 0.183 q+q-idx 0.605 scores+topk 0.138 kv-resolve 0.232 attention 0.649 gate 0.037 out-proj 0.350 plan+bell 0.009 shared+quant 0.218 waitA 0.009 VRAM hits 1.194 copy+combine 0.042 (gap) 0.008 hc0 norm 0.009 hc0 down 0.123 hc0 up 0.339 hc1 norm 0.009 hc1 down 0.118 hc1 up 0.332 router (proj+topk) 0.159 ] | total 19.10 ms"
+      }
+    }
+  }
+}

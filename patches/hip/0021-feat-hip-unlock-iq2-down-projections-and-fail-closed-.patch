@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Foxfire1st <142833228+Foxfire1st@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 17:15:00 +0100
+Subject: [PATCH 21/22] feat(hip): unlock IQ2_XXS/IQ2_XS/IQ2_S down
+ projections, IQ1_M naming, and fail-closed switch defaults
+
+Unlocks mixed-precision GSQ-RCO IQ3_XXS models whose MoE down-projection
+weights use IQ2_XXS (16), IQ2_XS (17), or IQ2_S (22), adds GGUF type 29
+(IQ1_M) display naming, and replaces three silent switch default paths
+with fail-closed fprintf + abort() guards.
+---
+ .../include/strata/artifact/gguf_reader.hpp   |  2 ++
+ engine/src/kernels/cuda/iq_kernels.cu         | 19 ++++++++++++-------
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/engine/include/strata/artifact/gguf_reader.hpp b/engine/include/strata/artifact/gguf_reader.hpp
+index b573d8a..ecec781 100644
+--- a/engine/include/strata/artifact/gguf_reader.hpp
++++ b/engine/include/strata/artifact/gguf_reader.hpp
+@@ -102,6 +102,8 @@ inline const char* gguf_type_name(uint32_t t) {
+         return "IQ4_XS";
+     case 24:
+         return "I8";
++    case 29:
++        return "IQ1_M";
+     case 30:
+         return "BF16";
+     case 34:
+diff --git a/engine/src/kernels/cuda/iq_kernels.cu b/engine/src/kernels/cuda/iq_kernels.cu
+index 1278f57..6d8229d 100644
+--- a/engine/src/kernels/cuda/iq_kernels.cu
++++ b/engine/src/kernels/cuda/iq_kernels.cu
+@@ -932,9 +932,9 @@ STRATA_TQP_FMT(149)
+ // Q5_K / Q6_K downs: Qwen3.6-35B-A3B (FF 512, whole 256-blocks per row); Flash-Next's FF 640 never selects them
+ // Q4_K / IQ3_XXS / IQ3_S / Q3_K / Q2_K as well: Unsloth UD-* and heretic down experts
+ #ifdef STRATA_Q6K_EXPERTS
+-#define STRATA_D_FMTS(X) X(18) X(20) X(21) X(23) X(42) X(7) X(6) X(10) X(11) X(12) X(2) X(3) X(8) X(13) X(14) X(40) X(144) X(146) X(147) X(148) X(149)
++#define STRATA_D_FMTS(X) X(16) X(17) X(18) X(20) X(21) X(22) X(23) X(42) X(7) X(6) X(10) X(11) X(12) X(2) X(3) X(8) X(13) X(14) X(40) X(144) X(146) X(147) X(148) X(149)
+ #else
+-#define STRATA_D_FMTS(X) X(18) X(20) X(21) X(23) X(42) X(7) X(6) X(10) X(11) X(12) X(2) X(3) X(8) X(13) X(40) X(144) X(146) X(147) X(148) X(149)
++#define STRATA_D_FMTS(X) X(16) X(17) X(18) X(20) X(21) X(22) X(23) X(42) X(7) X(6) X(10) X(11) X(12) X(2) X(3) X(8) X(13) X(40) X(144) X(146) X(147) X(148) X(149)
+ #endif
+ #define STRATA_MMVQ_FMTS(X) X(16) X(17) X(18) X(20) X(21) X(22) X(23) X(29) X(42) X(10) X(11) X(12) X(13) X(7) X(6) X(2) X(3) X(8) X(40) X(144) X(145) X(146) X(147) X(148) X(149)
+ template<> struct Fmt<40> { static constexpr int qk = 64, ipb = 2, step = 4;     // NVFP4: 2 calls of 32 values
+@@ -7681,13 +7681,15 @@ void native_expert_grouped(const NativeExpertLayout& L, const unsigned long long
+                 switch (L.gu_type) {
+                     case 18: native_gu_fused_q4_kernel<18, true><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
+                     case 21: native_gu_fused_q4_kernel<21, true><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
+-                    default: native_gu_fused_q4_kernel<23, true><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
++                    case 23: native_gu_fused_q4_kernel<23, true><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
++                    default: std::fprintf(stderr, "native_expert_grouped/gu fused q4: unexpected gu_type %d\n", L.gu_type); std::abort();
+                 }
+             } else {
+                 switch (L.gu_type) {
+                     case 18: native_gu_fused_q4_kernel<18, false><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
+                     case 21: native_gu_fused_q4_kernel<21, false><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
+-                    default: native_gu_fused_q4_kernel<23, false><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
++                    case 23: native_gu_fused_q4_kernel<23, false><<<gl, 256, sh4, s>>>(grp_ptr, grp_start, n_groups, ent_tok, X, L, hq); break;
++                    default: std::fprintf(stderr, "native_expert_grouped/gu fused q4: unexpected gu_type %d\n", L.gu_type); std::abort();
+                 }
+             }
+             check("native_expert_grouped/gu fused q4");
+@@ -7854,14 +7856,16 @@ void native_expert_grouped(const NativeExpertLayout& L, const unsigned long long
+                     case 12: native_down_lds_q4_kernel<12, true><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+                     case 18: native_down_lds_q4_kernel<18, true><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+                     case 21: native_down_lds_q4_kernel<21, true><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+-                    default: native_down_lds_q4_kernel<23, true><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
++                    case 23: native_down_lds_q4_kernel<23, true><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
++                    default: std::fprintf(stderr, "native_expert_grouped/down q4: unexpected d_type %d\n", L.d_type); std::abort();
+                 }
+             } else {
+                 switch (L.d_type) {
+                     case 12: native_down_lds_q4_kernel<12, false><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+                     case 18: native_down_lds_q4_kernel<18, false><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+                     case 21: native_down_lds_q4_kernel<21, false><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+-                    default: native_down_lds_q4_kernel<23, false><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
++                    case 23: native_down_lds_q4_kernel<23, false><<<gl, 256, sh8, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
++                    default: std::fprintf(stderr, "native_expert_grouped/down q4: unexpected d_type %d\n", L.d_type); std::abort();
+                 }
+             }
+             check("native_expert_grouped/down q4");
+@@ -7880,7 +7884,8 @@ void native_expert_grouped(const NativeExpertLayout& L, const unsigned long long
+             case 21: native_down_lds_kernel<21><<<gl, 256, sh, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+             case 23: native_down_lds_kernel<23><<<gl, 256, sh, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+             case 40: native_down_lds_kernel<40><<<gl, 256, sh, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+-            default: native_down_lds_kernel<42><<<gl, 256, sh, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
++            case 42: native_down_lds_kernel<42><<<gl, 256, sh, s>>>(grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
++            default: std::fprintf(stderr, "native_expert_grouped/down lds: unexpected d_type %d\n", L.d_type); std::abort();
+         }
+         check("native_expert_grouped/down");
+         return;
+-- 
+2.55.0
+

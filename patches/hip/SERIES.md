@@ -1,6 +1,6 @@
 # HIP Patch Series (`patches/hip/`)
 
-This directory holds the complete, numbered 20-patch `git format-patch` series applied cleanly on top of upstream [`Niko1221/Strata`](https://github.com/Niko1221/Strata) tag **`v0.2.27`** (`117c554a849ee34b46be7055de552d32fb1aa2b1`).
+This directory holds the complete, numbered 22-patch `git format-patch` series applied cleanly on top of upstream [`Niko1221/Strata`](https://github.com/Niko1221/Strata) tag **`v0.2.27`** (`117c554a849ee34b46be7055de552d32fb1aa2b1`).
 
 ## Tree Provenance & `git am` Verification
 
@@ -10,13 +10,13 @@ This directory holds the complete, numbered 20-patch `git format-patch` series a
 | Upstream tag / commit | `v0.2.27` (`117c554a849ee34b46be7055de552d32fb1aa2b1`) |
 | Upstream base tree SHA | `b2a6d32ea5ae182e8113fbfe98f00a5790b7be6c` |
 | Apply command | `git am patches/hip/*.patch` (`0` conflicts, `0` fuzz) |
-| Verified post-patch tree SHA | `8b1198cf9b2e91cf0b1d855e062faaa55ffdbd46` |
-| Verified post-patch `engine/` tree SHA | `471aa52db03847a5cf081a1ef1e9fa213dd04eaf` |
-| Local development snapshot (`b4f2ce9` -> `900c694`) `engine/` C++ diff vs patched upstream | `0` lines (`git diff --ignore-cr-at-eol -- engine/src engine/include engine/cmake engine/CMakeLists.txt`) |
+| Verified post-patch tree SHA | `504821532a3db3823a7edd93c4e1b247b7e00ad6` |
+| Verified post-patch `engine/` tree SHA | `4280e15630a1bc0e401d7176ec0ca479fe12cc37` |
+| Patches `0001..0020` checkpoint tree SHA (`unsloth-ud-iq3-xxs` branch) | `8b1198cf9b2e91cf0b1d855e062faaa55ffdbd46` (`engine/`: `471aa52db03847a5cf081a1ef1e9fa213dd04eaf`) |
 
 Verify hashes before applying with `python3 scripts/verify_pins.py`.
 
-## Patch Table (`0001` .. `0020`)
+## Patch Table (`0001` .. `0022`)
 
 | # | Patch File | Bytes | SHA-256 (prefix) | Summary |
 |---:|---|---:|---|---|
@@ -40,5 +40,7 @@ Verify hashes before applying with `python3 scripts/verify_pins.py`.
 | 18 | `0018-perf-hip-bit-exact-rdna3-verify-kernels-t9-16-cliff.patch` | 33,450 | `dbcc5af22076` | Bit-exact RDNA3 verify kernels: router 256-WG, GDN split `T >= 8`, `T = 9..16` cliff reduction (`-191` net / `-221` cliff launches/round out of `+439`; hot-L3 2-slice HC beat 1-pass `wide16` and was kept) |
 | 19 | `0019-perf-hip-hc-gr-up-nsplit-and-opt-in-q6k-wmma.patch` | 16,588 | `8788ed7aa500` | Bit-exact HC `gr_up` N-split (`T <= 2`) + opt-in Q6_K LM Head Wave32 WMMA (`T >= 10`, default OFF, `KL = 8.81e-12`) |
 | 20 | `0020-fix-defaults-discrete-rdna3-bare-cli-defaults.patch` | 7,443 | `722b13a319ee` | Fix discrete RDNA3 bare-CLI defaults: flip `Q80_WMMA` & `LOOKCONF` OFF, remove 4 legacy flags (`Q8/Q6_PACKED`, `EXPDEC`, `GDN_SPLIT`), promote 12 bit-exact wins via `set_if_unset` |
+| 21 | `0021-feat-hip-unlock-iq2-down-projections-and-fail-closed-.patch` | 7,337 | `c4c31c5e985c` | Unlock `IQ2_XXS` (16), `IQ2_XS` (17), `IQ2_S` (22) MoE down-projection dispatch for mixed-precision GSQ-RCO `IQ3_XXS`, add `IQ1_M` (29) GGUF display name, replace 3 silent switch defaults with fail-closed `fprintf + abort()` |
+| 22 | `0022-perf-hip-gdn-pair2-kq-wide16-and-rdna3-iq2-moe.patch` | 20,071 | `d3444124cc44` | Extend `native_mmvq_pair2` to `IQ4_XS` (`T>=1`) & `Q4_K`/`Q5_K` (`T>=4`, bit-exact), add 1-pass `STRATA_KQ_WIDE16` (`NC=9..16`, `UNR=1`, bit-exact), extend `STRATA_Q4_MOE_RDNA=1` to `IQ2_XXS`/`IQ2_XS`/`IQ2_S` (`1-ULP` FMA-contraction equivalent, `KL=5.83e-14`, `T`-inv `5/5`, `0` new spills) |
 
 > **Third-party notice:** Patch `0009` ports `JsonCopyDrafter` and `LookConf` from `JakeATX/llamAmpere` (`v0.8.1`, commit `56cec26e`, MIT License). Because Patch `0020` enables `STRATA_JSON_COPY=1` by default on discrete RDNA 3, `THIRD_PARTY_MIT_LLAMAMPERE.md` must ship alongside binaries built from this series.

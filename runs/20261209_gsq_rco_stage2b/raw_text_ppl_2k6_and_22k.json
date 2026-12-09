@@ -1,0 +1,185 @@
+{
+  "note": "True raw-text perplexity measured via strata --serve --short-read 99999 piped with raw GEN 1 <token_ids> and STRATA_LOGPOS (ZERO chat template, parse_special=False, special_token_hits=0, bos_prepended=False, identical token sequences verified across both models).",
+  "corpus_2k6": {
+    "tokenizer_meta": {
+      "n_tokens": 2600,
+      "parse_special": false,
+      "pre_tokenizer": "qwen35",
+      "bos_prepended": false,
+      "qwen4_uses_bos": false,
+      "first_10_ids": [
+        2,
+        39087,
+        2743,
+        1892,
+        27255,
+        220,
+        22,
+        24,
+        15,
+        15
+      ],
+      "last_10_ids": [
+        1293,
+        283,
+        514,
+        1212,
+        17,
+        7368,
+        16,
+        2387,
+        198,
+        262
+      ],
+      "special_token_hits": 0
+    },
+    "models": {
+      "gsq": {
+        "rc": 0,
+        "n_scored_tokens": 2599,
+        "mean_nll": 2.083188,
+        "ppl": 8.03,
+        "median_nll": 0.613971,
+        "top1_acc": 0.5972
+      },
+      "unsloth": {
+        "rc": 0,
+        "n_scored_tokens": 2599,
+        "mean_nll": 2.052669,
+        "ppl": 7.7887,
+        "median_nll": 0.639106,
+        "top1_acc": 0.5983
+      }
+    },
+    "diff_gsq_minus_unsloth": {
+      "n_matched_tokens": 2599,
+      "identical_token_sequence": true,
+      "mean_diff_gsq_minus_unsloth": 0.030519,
+      "median_diff": -8.1e-05,
+      "p05_diff": -0.643223,
+      "p25_diff": -0.066367,
+      "p75_diff": 0.068737,
+      "p90_diff": 0.469929,
+      "p95_diff": 0.813536,
+      "p99_diff": 1.74594,
+      "frac_gsq_lower_nll": 0.5552,
+      "frac_gsq_higher_nll": 0.4448
+    }
+  },
+  "corpus_22k": {
+    "engine_commit": "f018ed328ac5d2196f063f03086f1ca8ba5c7527",
+    "corpus_manifest": [
+      {
+        "domain": "markdown_prose",
+        "file": "README.md",
+        "chars": 14000
+      },
+      {
+        "domain": "markdown_prose",
+        "file": "DECISION_LOG.md",
+        "chars": 11821
+      },
+      {
+        "domain": "markdown_prose",
+        "file": "WHAT_DIDNT_WORK.md",
+        "chars": 6435
+      },
+      {
+        "domain": "markdown_prose",
+        "file": "HIGH_CONTEXT_AND_CONCURRENCY.md",
+        "chars": 12000
+      },
+      {
+        "domain": "python_code",
+        "file": "eval_runner.py",
+        "chars": 12000
+      },
+      {
+        "domain": "python_code",
+        "file": "strata_tokenizer.py",
+        "chars": 12000
+      },
+      {
+        "domain": "cpp_hip_code",
+        "file": "rdna_mmvq.cu",
+        "chars": 12000
+      },
+      {
+        "domain": "cpp_hip_code",
+        "file": "native_mmvq.cu",
+        "chars": 12000
+      },
+      {
+        "domain": "cpp_hip_code",
+        "file": "verify.cpp",
+        "chars": 12000
+      }
+    ],
+    "tokenizer_meta": {
+      "n_tokens_before_trim": 41473,
+      "n_tokens": 22001,
+      "parse_special": false,
+      "pre_tokenizer": "qwen35",
+      "bos_prepended": false,
+      "qwen4_uses_bos": false,
+      "special_hits_raw_removed": 0,
+      "special_token_hits": 0,
+      "tokens_sha256": "8c1e585eaeb644f902003345461de7d2948c179db9f9f04240f701613d0e49bf",
+      "first_10_ids": [
+        2,
+        1167,
+        16451,
+        19,
+        12,
+        18,
+        20,
+        33,
+        6481,
+        18
+      ],
+      "last_10_ids": [
+        21,
+        32424,
+        55,
+        53,
+        18,
+        487,
+        198,
+        388,
+        328,
+        60810
+      ]
+    },
+    "models": {
+      "gsq": {
+        "rc": 0,
+        "n_scored_tokens": 22000,
+        "mean_nll": 1.120258,
+        "ppl": 3.0656,
+        "median_nll": 0.068787,
+        "top1_acc": 0.7292
+      },
+      "unsloth": {
+        "rc": 0,
+        "n_scored_tokens": 22000,
+        "mean_nll": 1.111746,
+        "ppl": 3.0397,
+        "median_nll": 0.071743,
+        "top1_acc": 0.7297
+      }
+    },
+    "diff_gsq_minus_unsloth": {
+      "n_matched_tokens": 22000,
+      "identical_token_sequence": true,
+      "mean_diff_gsq_minus_unsloth": 0.008513,
+      "median_diff": -2.6e-05,
+      "p05_diff": -0.398835,
+      "p25_diff": -0.015192,
+      "p75_diff": 0.013011,
+      "p95_diff": 0.443271,
+      "p99_diff": 1.178138,
+      "frac_gsq_lower": 0.5559,
+      "frac_gsq_higher": 0.4441
+    }
+  }
+}

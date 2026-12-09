@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Reproducibly clone Niko1221/Strata @ v0.2.27, apply all 20 verified HIP patches,
+    Reproducibly clone Niko1221/Strata @ v0.2.27, apply all 22 verified HIP patches,
     verify the exact git tree SHA, build for AMD Radeon RX 7900 XTX (gfx1100) with
     AMD TheRock 10.2.0, run gfx11_extra_test, and audit zero register spills.
 
@@ -45,7 +45,7 @@ if ($BaseTree -ne $Pins.engine.base_tree) {
 }
 Write-Host "    Base tree SHA verified: $BaseTree"
 
-Write-Host "==> 3. Applying 20 HIP patches via git am..."
+Write-Host "==> 3. Applying 22 HIP patches via git am..."
 $PatchFiles = Get-ChildItem -Path (Join-Path $RecipeDir "patches\hip") -Filter "*.patch" | Sort-Object Name | ForEach-Object { $_.FullName }
 git -C $StrataDir -c user.name="Strata Recipe" -c user.email="recipe@users.noreply.github.com" am @PatchFiles
 if ($LASTEXITCODE -ne 0) { throw "git am failed" }
@@ -100,11 +100,16 @@ if ($LASTEXITCODE -ne 0) { throw "gfx11_extra_test compile failed" }
 & $TestExe
 if ($LASTEXITCODE -ne 0) { throw "gfx11_extra_test failed" }
 
-Write-Host "==> 8. Auditing embedded AMDGPU HSACO for zero register spills (rdna_mmvq.cu.obj)..."
+Write-Host "==> 8. Auditing embedded AMDGPU HSACO for zero register spills (rdna_mmvq.cu.obj & native_mmvq.cu.obj)..."
 $MmObj = Get-ChildItem -Path $FullBuildDir -Recurse -Filter "*rdna_mmvq*.obj" | Select-Object -First 1
 if ($null -eq $MmObj) { throw "rdna_mmvq*.obj not found under $FullBuildDir" }
 & $PythonExe (Join-Path $RecipeDir "scripts\verify_hsaco_spills.py") $MmObj.FullName --llvm-readobj $LlvmReadobj
-if ($LASTEXITCODE -ne 0) { throw "HSACO zero-spill audit failed" }
+if ($LASTEXITCODE -ne 0) { throw "HSACO zero-spill audit failed (rdna_mmvq.cu.obj)" }
+$NatObj = Get-ChildItem -Path $FullBuildDir -Recurse -Filter "*native_mmvq*.obj" | Select-Object -First 1
+if ($null -ne $NatObj) {
+    & $PythonExe (Join-Path $RecipeDir "scripts\verify_hsaco_spills.py") $NatObj.FullName --llvm-readobj $LlvmReadobj
+    if ($LASTEXITCODE -ne 0) { throw "HSACO zero-spill audit failed (native_mmvq.cu.obj)" }
+}
 
 Write-Host ""
 Write-Host "BUILD & VERIFICATION COMPLETE:"

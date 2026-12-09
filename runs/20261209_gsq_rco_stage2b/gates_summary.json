@@ -1,0 +1,232 @@
+{
+  "patched_engine_commit_tree": "504821532a3db3823a7edd93c4e1b247b7e00ad6",
+  "reference_binary_sha256": "59a18d12d04cf583189325bc8d94f44694683e9aca0de49eef675958b5cf931c",
+  "patch_0021_baseline_binary_sha256": "147738c326736b224bb25807fbd0a821346d41c7dd38aacaca130e1666810e3a",
+  "patch_0020_baseline_binary_sha256": "036ebe5a997568ac4f66bbe5476101c170db945990c96beadd77aff4e4ae6699",
+  "hsaco_spills_audit": "See hsaco_all3_summary.json (direct TheRock 10.2.0 llvm-readelf --notes across all 1,356 kernels in rdna_mmvq.cu.obj, native_mmvq.cu.obj, and iq_kernels.cu.obj; 36/36 new Patch 0022 kernels priv=0)",
+  "gsq_parity": {
+    "determinism_2a_vs_2a": {
+      "ok": true,
+      "records": 4,
+      "total_floats": 6208000,
+      "bit_diff": 0,
+      "max_abs": 0.0,
+      "per_t": {
+        "1": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        },
+        "4": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        },
+        "8": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        },
+        "12": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "target1_pair2_wide16_vs_2a_m0": {
+      "ok": true,
+      "records": 4,
+      "total_floats": 6208000,
+      "bit_diff": 0,
+      "max_abs": 0.0,
+      "per_t": {
+        "1": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        },
+        "4": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        },
+        "8": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        },
+        "12": {
+          "records": 1,
+          "diff_floats": 0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    "target2_rec0_kl_2a_vs_2b_iq2only": {
+      "T": 1,
+      "pos": 1969,
+      "kl": 5.830260426138262e-14,
+      "max_abs": 2.4037880897521973,
+      "top1_ref": 248068,
+      "top1_cand": 248068,
+      "top1_match": true
+    },
+    "existing_18_21_rec0_kl_2a_m1_vs_m0": {
+      "T": 1,
+      "pos": 1969,
+      "kl": 1.0511270012125052e-14,
+      "max_abs": 1.0716935396194458,
+      "top1_ref": 248068,
+      "top1_cand": 248068,
+      "top1_match": true
+    },
+    "stage2b_rec0_kl_m0_vs_m1": {
+      "T": 1,
+      "pos": 1969,
+      "kl": 4.9976059906578606e-14,
+      "max_abs": 2.4323558807373047,
+      "top1_ref": 248068,
+      "top1_cand": 248068,
+      "top1_match": true
+    },
+    "stage2b_rec0_kl_m0_vs_m2": {
+      "T": 1,
+      "pos": 1969,
+      "kl": 5.573823047629263e-14,
+      "max_abs": 2.084917902946472,
+      "top1_ref": 248068,
+      "top1_cand": 248068,
+      "top1_match": true
+    },
+    "stage2b_rec0_kl_2a_vs_2b_m1": {
+      "T": 1,
+      "pos": 1969,
+      "kl": 5.830260426138262e-14,
+      "max_abs": 2.4037880897521973,
+      "top1_ref": 248068,
+      "top1_cand": 248068,
+      "top1_match": true
+    }
+  },
+  "gsq_t_invariance": {
+    "ok": true,
+    "per_t": {
+      "1": true,
+      "4": true,
+      "8": true,
+      "10": true,
+      "16": true
+    }
+  },
+  "unsloth_t1_16_zero_regression_vs_patch_0020": {
+    "ok": true,
+    "records": 19,
+    "total_floats": 35261440,
+    "bit_diff": 0,
+    "max_abs": 0.0,
+    "per_t": {
+      "1": {
+        "records": 2,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "2": {
+        "records": 2,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "3": {
+        "records": 2,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "4": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "5": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "6": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "7": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "8": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "9": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "10": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "11": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "12": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "13": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "14": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "15": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      },
+      "16": {
+        "records": 1,
+        "diff_floats": 0,
+        "max_abs": 0.0
+      }
+    }
+  },
+  "unsloth_p18k_anchor": {
+    "sha12": "a1b3dfaa02f6",
+    "exact_anchor": true,
+    "health": {
+      "has_10240_res": true,
+      "no_q8_q6_expdec": true,
+      "evictions": 0,
+      "fallbacks": 0,
+      "startup_vram_free_mib": 2619,
+      "free_vram_mib": 3847.0,
+      "ded_used_mib": 20713.0,
+      "strata_ded_mib": null,
+      "strata_shared_mib": null,
+      "junc_c": 63,
+      "lt_line": "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+      "malloc_audits": {},
+      "slab_lines": [
+        "native dense: STRATA_HIP_SLAB_ARENA=1 packed 496 tensors into 1 slab (1612.3 / 1612.3 MiB used, 0 individual allocs)"
+      ]
+    }
+  }
+}

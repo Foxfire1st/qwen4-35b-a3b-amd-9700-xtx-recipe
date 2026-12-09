@@ -1,0 +1,40 @@
+{
+  "name": "profile_gsq_lt75_256k_vram",
+  "description": "Full 256K (262,144 tokens) 100% all-VRAM solo profile on RX 7900 XTX (24 GiB) running GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP with 10,240/10,240 resident experts and ~3.6 GiB free VRAM headroom.",
+  "env": {
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+  },
+  "cli_args": [
+    "serve",
+    "--pack", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple",
+    "--native", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--native-dense-gguf", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--ple-gguf", "$MODEL_DIR/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "--expert-profile", "$MODEL_DIR/expert-profile-40x256.bin",
+    "--expert-cache", "10240",
+    "--max-context", "262144",
+    "--kv", "int8",
+    "--kv-resident", "262144",
+    "--vram-reserve-mib", "512",
+    "--ple-io", "direct",
+    "--prefill", "8192",
+    "--mtp", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/mtp-gsq-dec7-q4_0-dvocab",
+    "--spec", "7",
+    "--spec-min-p", "0.50",
+    "--lookup-chain", "4",
+    "--host", "127.0.0.1",
+    "--port", "8080"
+  ],
+  "expected_vram_free_mib": {
+    "min_adl_during_234k_run": 3620
+  },
+  "measured_reference": {
+    "prompt_tokens": 234382,
+    "prefill_tok_s": 3569.1,
+    "ttft_s": 65.7,
+    "decode_tok_s": 190.5,
+    "peak_host_ram_gib_ddr4": 53.94,
+    "expert_evictions": 0,
+    "tdrs": 0
+  }
+}

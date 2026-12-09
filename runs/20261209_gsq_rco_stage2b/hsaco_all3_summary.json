@@ -1,0 +1,46 @@
+{
+  "rdna_mmvq": {
+    "total_kernels": 76,
+    "spilling_count": 0,
+    "spills": []
+  },
+  "native_mmvq": {
+    "total_kernels": 536,
+    "spilling_count": 0,
+    "spills": []
+  },
+  "iq_kernels": {
+    "total_kernels": 744,
+    "spilling_count": 4,
+    "spills": [
+      {
+        "name": "_ZN6strata7kernels12_GLOBAL__N_116expdec_gu_kernelILi18ELi2ELi2EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPfSB_i",
+        "priv": 24,
+        "lds": 13568,
+        "vgpr": 256,
+        "sgpr": 53
+      },
+      {
+        "name": "_ZN6strata7kernels12_GLOBAL__N_116expdec_gu_kernelILi21ELi1ELi2EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPfSB_i",
+        "priv": 24,
+        "lds": 15616,
+        "vgpr": 256,
+        "sgpr": 53
+      },
+      {
+        "name": "_ZN6strata7kernels12_GLOBAL__N_122native_gu_multi_kernelILi144ELb0ELb1EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPfSB_",
+        "priv": 76,
+        "lds": 0,
+        "vgpr": 256,
+        "sgpr": 52
+      },
+      {
+        "name": "_ZN6strata7kernels12_GLOBAL__N_122native_gu_multi_kernelILi145ELb0ELb1EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPfSB_",
+        "priv": 92,
+        "lds": 0,
+        "vgpr": 256,
+        "sgpr": 52
+      }
+    ]
+  }
+}

@@ -62,6 +62,11 @@ Every optimization below was actually built, profiled, or audited on AMD Radeon 
 - **Why they failed:** Added draft/matching complexity and latency overhead without beating the simpler `MTP + lookup-chain + JsonCopyDrafter` combination on structured long-context prompts.
 - **Resolution:** Rejected.
 
+### `STRATA_RDNA_KQ_ALL=1` (Forcing `rdna_kq_mmvq2` at `T < 4`)
+- **Hypothesis:** Routing `Q4_K`/`Q5_K`/`IQ4_XS` projections (`30/30` GDN layers on GSQ-RCO `IQ3_XXS`) through `rdna_kq_mmvq2` even at small `T = 1..3` could beat Strata's native `mmvq`.
+- **Measured outcome:** Regressed decode by **`-0.2%` to `-5.5%`** across `tg128`/`p18k`/`cur` AND broke bit-exact parity.
+- **Resolution:** Kept `STRATA_RDNA_KQ_ALL=0` default OFF. Patch `0022` instead extends bit-exact `native_mmvq_pair2` to `IQ4_XS` (`T >= 1`) and `Q4_K`/`Q5_K` strictly at **`T >= 4`** (`10/30` GDN layers fused at `T = 1..3`, `30/30` at `T >= 4`), plus 1-pass `STRATA_KQ_WIDE16` at `T = 9..16`.
+
 ### `STRATA_RDNA_Q6K_WMMA=1` (`T >= 10`) on Solo MTP
 - **Why it stays opt-in OFF:** Passed fidelity cleanly (`KL = 8.81e-12`, near-exact FP32), **but** solo MTP rarely executes `T >= 10` verify rounds, so solo E2E speedup is unmeasurable. Kept strictly opt-in (`STRATA_RDNA_Q6K_WMMA=1`) for experimental wide-window workloads only.
 

@@ -1,0 +1,46 @@
+{
+  "name": "profile_gsq_lt75_448k_vram",
+  "description": "Recommended safe maximum 100% all-VRAM solo context on RX 7900 XTX (24 GiB) running GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP: 448K (458,752 tokens) 100% in VRAM beside all 10,240/10,240 experts with 1,419 MiB free VRAM. For full 512K (524,288), set --max-context 524288 while keeping --kv-resident 458752 (1,289 MiB free VRAM, 3,027.5 tok/s prefill / 170.2 tok/s decode) rather than raw 512K all-VRAM (only ~160 MiB free — razor-thin under Windows WDDM).",
+  "env": {
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+  },
+  "cli_args": [
+    "serve",
+    "--pack", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple",
+    "--native", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--native-dense-gguf", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/qwen4-35b-a3b-gsq-rco-iq3xxs-trunk40.gguf",
+    "--ple-gguf", "$MODEL_DIR/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "--expert-profile", "$MODEL_DIR/expert-profile-40x256.bin",
+    "--expert-cache", "10240",
+    "--max-context", "458752",
+    "--kv", "int8",
+    "--kv-resident", "458752",
+    "--vram-reserve-mib", "512",
+    "--ple-io", "direct",
+    "--prefill", "8192",
+    "--mtp", "$MODEL_DIR/pack-gsq-rco-iq3xxs-bf16ple/mtp-gsq-dec7-q4_0-dvocab",
+    "--spec", "7",
+    "--spec-min-p", "0.50",
+    "--lookup-chain", "4",
+    "--host", "127.0.0.1",
+    "--port", "8080"
+  ],
+  "expected_vram_free_mib": {
+    "min_adl_during_420k_run": 1419,
+    "min_adl_if_512k_tiered_with_kv_458752": 1289,
+    "raw_512k_all_vram_warning_mib": 160
+  },
+  "measured_reference": {
+    "448k_all_vram_prompt_tokens": 420109,
+    "448k_all_vram_prefill_tok_s": 3288.7,
+    "448k_all_vram_ttft_s": 127.7,
+    "448k_all_vram_decode_tok_s": 193.6,
+    "448k_peak_host_ram_gib_ddr4": 54.23,
+    "512k_tiered_kv448k_prompt_tokens": 477754,
+    "512k_tiered_kv448k_prefill_tok_s": 3027.5,
+    "512k_tiered_kv448k_decode_tok_s": 170.2,
+    "512k_tiered_kv448k_host_ram_gib_ddr4": 59.49,
+    "expert_evictions": 0,
+    "tdrs": 0
+  }
+}

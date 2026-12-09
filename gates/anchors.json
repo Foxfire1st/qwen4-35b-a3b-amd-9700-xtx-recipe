@@ -1,57 +1,66 @@
 {
   "schema": 1,
-  "description": "Verified numerical, zero-spill, T-invariance, and greedy output anchors for patched Strata (v0.2.27 + patches/hip 0001..0020) on AMD Radeon RX 7900 XTX (gfx1100, TheRock 10.2.0).",
+  "description": "Verified numerical, zero-spill, T-invariance, and greedy output anchors for patched Strata (v0.2.27 + patches/hip 0001..0022) on AMD Radeon RX 7900 XTX (gfx1100, TheRock 10.2.0).",
   "hsaco_spills": {
-    "target_object": "rdna_mmvq.cu.obj",
-    "embedded_elfs": 1,
-    "kernels_checked": 52,
-    "spilling_count": 0
+    "rdna_mmvq.cu.obj": {
+      "kernels_checked": 76,
+      "new_patch_0022_kernels": 24,
+      "spilling_count": 0
+    },
+    "native_mmvq.cu.obj": {
+      "kernels_checked": 536,
+      "spilling_count": 0
+    },
+    "iq_kernels.cu.obj": {
+      "kernels_checked": 744,
+      "new_patch_0022_kernels": 12,
+      "new_kernels_spilling_count": 0,
+      "preexisting_untouched_spilling_count": 4
+    }
   },
-  "bit_exact_logits": {
+  "gsq_rco_parity": {
+    "target1_pair2_and_kq_wide16": {
+      "t_values": [1, 4, 8, 12],
+      "total_floats": 6208000,
+      "bit_diff": 0,
+      "max_abs": 0.0
+    },
+    "target2_rdna3_iq2_moe_sub16_sub8": {
+      "classification": "1-ULP FMA-contraction equivalent",
+      "full_model_logit_kl_divergence": 5.83e-14,
+      "per_layer_kernel_max_abs_across_8_layers": 2.98e-8,
+      "t_invariance_t_1_4_8_10_16": "5/5 True",
+      "top1_token_exact": 248068,
+      "kill_switch_q4_moe_rdna_0_fallback_rc": 0
+    }
+  },
+  "unsloth_zero_regression_logits": {
     "t_values_covered": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "patches_0022_vs_0020_lt75": {
+      "records": 19,
+      "total_floats": 35261440,
+      "bit_diff": 0,
+      "max_abs": 0.0
+    },
     "bare_0env_vs_ref_nolt": {
       "records": 20,
       "total_floats": 36254720,
       "bit_diff": 0,
       "max_abs": 0.0
-    },
-    "lt75_1env_vs_ref_full_pin": {
-      "records": 19,
-      "total_floats": 35261440,
-      "bit_diff": 0,
-      "max_abs": 0.0
-    },
-    "lt75_1env_vs_frozen_iter11a_base": {
-      "records": 19,
-      "total_floats": 35261440,
-      "bit_diff": 0,
-      "max_abs": 0.0
     }
   },
-  "t_invariance_bare": {
+  "t_invariance": {
     "t_values": [1, 4, 8, 10, 16],
-    "expected_all_equal_to_t1_row0": true
+    "gsq_rco_all_equal_to_t1_row0": true,
+    "unsloth_all_equal_to_t1_row0": true
   },
   "greedy_anchors": {
     "p18k": {
-      "lt75_pf4096": "a1b3dfaa02f6",
-      "lt75_pf8192": "a1b3dfaa02f6",
-      "bare_pf8192": "a1b3dfaa02f6",
-      "bare_pf4096": "b8d55503c4dc",
-      "stock_v0_2_26_bare_pf4096": "b8d55503c4dc"
-    },
-    "long_form_anchors_ab": {
-      "note": "FP16 prefill chunk reduction order produces two distinct deterministic trajectories for --prefill 4096 vs --prefill 8192 (raw JSON key opus_r1 in runs/20261209_step1_interleaved/step1_summary.json); both are 100% deterministic across runs.",
-      "lt75_pf4096": {
-        "anchor_a": { "sha16": "311a197f86954631", "ctok": 3548 },
-        "anchor_b": { "sha16": "8bced20e83885dd7", "ctok": 5538 },
-        "total_ctok": 9086
-      },
-      "lt75_pf8192": {
-        "anchor_a": { "sha16": "70aab87fe7102205", "ctok": 3675 },
-        "anchor_b": { "sha16": "782526bb7d444b8d", "ctok": 5263 },
-        "total_ctok": 8938
-      }
+      "gsq_rco_patches_0022_lt75_and_bare": "e5d78b0048e2",
+      "gsq_rco_patch_0021_baseline": "c96f82ad28d0",
+      "unsloth_lt75_pf4096_and_pf8192": "a1b3dfaa02f6",
+      "unsloth_bare_pf8192": "a1b3dfaa02f6",
+      "unsloth_bare_pf4096_and_stock_v0_2_26": "b8d55503c4dc"
     }
   }
 }
