@@ -50,13 +50,27 @@
     }
   },
   "t_invariance": {
-    "t_values": [1, 4, 8, 10, 16],
+    "t_values": [1, 2, 3, 4, 8, 10, 16],
+    "gsq_rco_kq_all_1_rec1_pos1970_t_1_2_3_4_8_16_bit_diff": "0/248320",
+    "gsq_rco_kq_all_0_rec1_pos1970_t1_vs_t4_max_abs_superseded": 1.014399,
     "gsq_rco_all_equal_to_t1_row0": true,
     "unsloth_all_equal_to_t1_row0": true
   },
+  "kq_all_determinism_and_fp64": {
+    "flag": "STRATA_RDNA_KQ_ALL=1",
+    "classification": "Determinism + FP64 accuracy fix for GSQ-RCO's 71 Q4_K/Q5_K dense tensors (Unsloth has 0 and is unaffected)",
+    "single_tensor_fp64_l2_rel": {
+      "blk_0_attn_qkv_q4_k": {"rdna_T4": 8.93e-8, "native_T1": 1.37e-7},
+      "blk_1_ssm_out_q5_k": {"rdna_T4": 1.06e-7, "native_T1": 1.35e-7}
+    },
+    "raw_text_ppl_22k": {"kq_all_1": 3.0656, "kq_all_0": 3.0656, "delta": 0.0}
+  },
   "greedy_anchors": {
     "p18k": {
-      "gsq_rco_patches_0022_lt75_and_bare": "e5d78b0048e2",
+      "gsq_rco_patches_0022_kq_all_1_active": "c96f82ad28d0",
+      "gsq_rco_patches_0022_kq_all_1_content_sha12": "7bbdc404b6fc",
+      "gsq_rco_patches_0022_kq_all_1_len": 255,
+      "gsq_rco_patches_0022_kq_all_0_superseded": "e5d78b0048e2",
       "gsq_rco_patch_0021_baseline": "c96f82ad28d0",
       "unsloth_lt75_pf4096_and_pf8192": "a1b3dfaa02f6",
       "unsloth_bare_pf8192": "a1b3dfaa02f6",

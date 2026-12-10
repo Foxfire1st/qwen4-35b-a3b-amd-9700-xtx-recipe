@@ -2,7 +2,8 @@
   "name": "profile_gsq_lt75_256k_vram",
   "description": "Full 256K (262,144 tokens) 100% all-VRAM solo profile on RX 7900 XTX (24 GiB) running GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP with 10,240/10,240 resident experts and ~3.6 GiB free VRAM headroom.",
   "env": {
-    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+    "STRATA_RDNA_KQ_ALL": "1"
   },
   "cli_args": [
     "serve",

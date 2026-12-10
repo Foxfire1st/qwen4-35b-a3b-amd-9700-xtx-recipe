@@ -62,10 +62,10 @@ Every optimization below was actually built, profiled, or audited on AMD Radeon 
 - **Why they failed:** Added draft/matching complexity and latency overhead without beating the simpler `MTP + lookup-chain + JsonCopyDrafter` combination on structured long-context prompts.
 - **Resolution:** Rejected.
 
-### `STRATA_RDNA_KQ_ALL=1` (Forcing `rdna_kq_mmvq2` at `T < 4`)
-- **Hypothesis:** Routing `Q4_K`/`Q5_K`/`IQ4_XS` projections (`30/30` GDN layers on GSQ-RCO `IQ3_XXS`) through `rdna_kq_mmvq2` even at small `T = 1..3` could beat Strata's native `mmvq`.
-- **Measured outcome:** Regressed decode by **`-0.2%` to `-5.5%`** across `tg128`/`p18k`/`cur` AND broke bit-exact parity.
-- **Resolution:** Kept `STRATA_RDNA_KQ_ALL=0` default OFF. Patch `0022` instead extends bit-exact `native_mmvq_pair2` to `IQ4_XS` (`T >= 1`) and `Q4_K`/`Q5_K` strictly at **`T >= 4`** (`10/30` GDN layers fused at `T = 1..3`, `30/30` at `T >= 4`), plus 1-pass `STRATA_KQ_WIDE16` at `T = 9..16`.
+### `STRATA_RDNA_KQ_ALL=1` as a Speedup (Revisited & Promoted as GSQ-RCO Determinism + FP64 Fix — `ER-015`)
+- **Initial speed hypothesis (rejected):** Routing `Q4_K`/`Q5_K`/`IQ4_XS` projections (`30/30` GDN layers on GSQ-RCO `IQ3_XXS`) through `rdna_kq_mmvq2` at `T < 4` did **not** speed up raw decode (cold `N=3` `nospec` `T=1`: `152.2 / 144.7` vs `153.3 / 148.0`; `cur_mean`: `253.5` vs `260.8` under different greedy streams).
+- **Determinism discovery (`ER-015`):** Keeping `STRATA_RDNA_KQ_ALL=0` left GSQ-RCO's **71 `Q4_K`/`Q5_K` dense tensors** split between `native_mmvq` (`T <= 3`) and `rdna_kq_mmvq2` (`T >= 4`), creating **`max_abs = 1.014399`** full-model logit divergence on verify `rec[1]` and run-to-run varying greedy output whenever speculative verify width crossed `T=3`/`T=4`. Single-tensor CPU FP64 verification proved `rdna_kq` is actually **closer to FP64** (`Q4_K l2_rel = 8.93e-8` vs `1.37e-7`; `Q5_K l2_rel = 1.06e-7` vs `1.35e-7`) with **`+0.0000` delta** on `22K` raw-text PPL (`3.0656`) and **`0 / 248,320` logit diffs across `T = 1..16`**.
+- **Resolution:** Promoted `STRATA_RDNA_KQ_ALL=1` in all GSQ-RCO configs & serve scripts strictly as a **determinism + FP64 accuracy fix** (new `p18k` anchor `c96f82ad28d0`, superseding `e5d78b0048e2`; **not** claimed as a speedup). Unsloth `UD-IQ3_XXS` has `0` `Q4_K`/`Q5_K` dense tensors and stays unaffected.
 
 ### `STRATA_RDNA_Q6K_WMMA=1` (`T >= 10`) on Solo MTP
 - **Why it stays opt-in OFF:** Passed fidelity cleanly (`KL = 8.81e-12`, near-exact FP32), **but** solo MTP rarely executes `T >= 10` verify rounds, so solo E2E speedup is unmeasurable. Kept strictly opt-in (`STRATA_RDNA_Q6K_WMMA=1`) for experimental wide-window workloads only.

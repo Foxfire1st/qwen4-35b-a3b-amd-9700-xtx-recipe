@@ -1,8 +1,9 @@
 {
   "name": "profile_gsq_lt75_128k",
-  "description": "Primary recommended solo profile on RX 7900 XTX (24 GiB): ISTA-DASLab GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP, full 128K (131,072) all-VRAM INT8 KV, 10,240/10,240 resident experts, 1-env 75-row hipBLASLt tuning, and >5.2 GiB free VRAM headroom.",
+  "description": "Primary recommended solo profile on RX 7900 XTX (24 GiB): ISTA-DASLab GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP, full 128K (131,072) all-VRAM INT8 KV, 10,240/10,240 resident experts, 75-row hipBLASLt tuning + STRATA_RDNA_KQ_ALL=1 (determinism + FP64 accuracy fix for GSQ-RCO's 71 Q4_K/Q5_K dense tensors), and >5.2 GiB free VRAM headroom.",
   "env": {
-    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+    "STRATA_RDNA_KQ_ALL": "1"
   },
   "cli_args": [
     "serve",
@@ -29,12 +30,15 @@
     "min_adl_during_run": 5270
   },
   "measured_reference": {
-    "n3_cur_mean_dec_tok_s": 257.4,
-    "n3_p18k_dec_tok_s": 396.4,
-    "n3_pp18k_to_pp45k_tok_s": "3668.4-3846.1",
-    "solo_68k_coding_dec_tok_s": 295.6,
-    "solo_46k_doc_audit_dec_tok_s": 272.2,
-    "oos_4turn_28k_to_77k_coding_dec_tok_s_p050_vs_p035": "215.7 vs 216.3",
+    "cold_n3_kq_all_1_cur_mean_dec_tok_s": 253.5,
+    "cold_n3_kq_all_1_p18k_dec_tok_s": 379.0,
+    "cold_n3_kq_all_1_p18k_sha12": "c96f82ad28d0",
+    "cold_n3_kq_all_1_tg128_dec_tok_s": 254.0,
+    "cold_n3_kq_all_1_pp8k_to_pp45k_tok_s": "3452.6-3875.0",
+    "cold_n3_kq_all_1_nospec_tg128_p18k_tok_s": "152.2 / 144.7",
+    "superseded_kq_all_0_n3_cur_mean_dec_tok_s": 260.8,
+    "solo_68k_coding_dec_tok_s_pre_kq_all": 295.6,
+    "solo_46k_doc_audit_dec_tok_s_pre_kq_all": 272.2,
     "power_limit_disclosure": "+15% AMD PL (~370-410 W sustained / 441-449 W peak)",
     "expert_evictions": 0,
     "tdrs": 0

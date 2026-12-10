@@ -2,7 +2,8 @@
   "name": "profile_gsq_lt75_448k_vram",
   "description": "Recommended safe maximum 100% all-VRAM solo context on RX 7900 XTX (24 GiB) running GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP: 448K (458,752 tokens) 100% in VRAM beside all 10,240/10,240 experts with 1,419 MiB free VRAM. For full 512K (524,288), set --max-context 524288 while keeping --kv-resident 458752 (1,289 MiB free VRAM, 3,027.5 tok/s prefill / 170.2 tok/s decode) rather than raw 512K all-VRAM (only ~160 MiB free — razor-thin under Windows WDDM).",
   "env": {
-    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+    "STRATA_RDNA_KQ_ALL": "1"
   },
   "cli_args": [
     "serve",

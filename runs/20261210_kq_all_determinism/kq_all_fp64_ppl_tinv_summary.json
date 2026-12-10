@@ -1,0 +1,131 @@
+{
+  "schema": "kq-all-determinism-and-fp64-verification/v1",
+  "date": "2026-12-10",
+  "engine_tree": "504821532a3db3823a7edd93c4e1b247b7e00ad6",
+  "patches": "0001..0022",
+  "root_cause": {
+    "affected_model": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (IQ3_XXS)",
+    "affected_dense_tensors_count": 71,
+    "affected_tensor_types": [
+      "Q4_K (ggml type 12)",
+      "Q5_K (ggml type 13)"
+    ],
+    "unsloth_ud_iq3_xxs_affected_tensors_count": 0,
+    "mechanism": "Under STRATA_RDNA_KQ_ALL=0 (default), verify widths T=1..3 route Q4_K/Q5_K dense tensors through native_mmvq while T=4..16 route them through rdna_kq_mmvq2. Whenever speculative verify width crosses T<=3 vs T>=4 across runs or turns, small per-layer dot-product differences accumulate to max_abs=1.014399 on full-model logits (rec[1]), causing run-to-run varying greedy completions. Setting STRATA_RDNA_KQ_ALL=1 routes all T=1..16 uniformly through rdna_kq_mmvq2."
+  },
+  "full_logit_t_invariance_rec1_pos1970": {
+    "t_values_tested": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      16
+    ],
+    "vocab_floats": 248320,
+    "kq_all_0_default": {
+      "T1_vs_T2_T3": {
+        "bit_diff": "0/248320",
+        "max_abs": 0.0,
+        "top1_match": true
+      },
+      "T1_vs_T4_T8_T16": {
+        "bit_diff": "248320/248320",
+        "max_abs": 1.014399,
+        "top1_match": true
+      },
+      "T4_vs_T8_T16": {
+        "bit_diff": "0/248320",
+        "max_abs": 0.0
+      }
+    },
+    "kq_all_1": {
+      "T1_vs_T2_T3_T4_T8_T16": {
+        "bit_diff": "0/248320",
+        "max_abs": 0.0,
+        "top1_match": true
+      },
+      "T4_vs_T8_T16": {
+        "bit_diff": "0/248320",
+        "max_abs": 0.0
+      }
+    }
+  },
+  "single_tensor_fp64_reference_vs_exact_q8_1_input": {
+    "blk.0.attn_qkv.weight": {
+      "ggml_type": "Q4_K (12)",
+      "shape": [
+        2048,
+        8192
+      ],
+      "native_T1_vs_FP64": {
+        "max_abs": 2.6e-07,
+        "mean_abs": 3.29e-08,
+        "l2_rel": 1.37e-07
+      },
+      "rdna_T4_vs_FP64": {
+        "max_abs": 3.07e-07,
+        "mean_abs": 2.11e-08,
+        "l2_rel": 8.93e-08
+      },
+      "rdna_T4_vs_native_T1": {
+        "l2_rel": 1.62e-07
+      }
+    },
+    "blk.1.ssm_out.weight": {
+      "ggml_type": "Q5_K (13)",
+      "shape": [
+        4096,
+        2048
+      ],
+      "native_T1_vs_FP64": {
+        "max_abs": 2.27e-07,
+        "mean_abs": 4.07e-08,
+        "l2_rel": 1.35e-07
+      },
+      "rdna_T4_vs_FP64": {
+        "max_abs": 1.69e-07,
+        "mean_abs": 3.22e-08,
+        "l2_rel": 1.06e-07
+      },
+      "rdna_T4_vs_native_T1": {
+        "l2_rel": 1.73e-07
+      }
+    }
+  },
+  "raw_text_ppl_22k": {
+    "corpus": "22,000 varied raw tokens (Markdown prose + Python + C++/HIP, zero chat template, parse_special=False, special_token_hits=0, bos_prepended=False)",
+    "n_scored": 22000,
+    "kq_all_0_default": {
+      "mean_nll": 1.12026,
+      "ppl": 3.0656,
+      "top1_pct": 72.92
+    },
+    "kq_all_1": {
+      "mean_nll": 1.120258,
+      "ppl": 3.0656,
+      "top1_pct": 72.92
+    },
+    "delta_ppl": 0.0
+  },
+  "greedy_p18k_anchor_cold_n3": {
+    "kq_all_1_active": {
+      "output_sha12": "c96f82ad28d0",
+      "content_sha12": "7bbdc404b6fc",
+      "text_len": 255,
+      "reps_exact": "3/3",
+      "needle_exact": true,
+      "code_exact": true,
+      "reused_tokens": 0
+    },
+    "kq_all_0_superseded": {
+      "output_sha12": "e5d78b0048e2",
+      "content_sha12": "f017e96f0296",
+      "text_len": 308,
+      "reps_exact": "3/3",
+      "needle_exact": true,
+      "code_exact": true,
+      "reused_tokens": 0
+    }
+  }
+}

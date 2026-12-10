@@ -1,0 +1,1333 @@
+{
+  "schema": "cold-n3-kqall-interleaved/v1",
+  "date": "2026-12-10",
+  "hardware": "AMD Radeon RX 7900 XTX (24 GiB GDDR6, gfx1100, Windows 11 WDDM, +15% AMD PL)",
+  "engine_tree": "504821532a3db3823a7edd93c4e1b247b7e00ad6",
+  "patches": "0001..0022",
+  "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+  "mtp_head": "mtp-gsq-dec7-q4_0-dvocab",
+  "spec_min_p": 0.5,
+  "prefill": 8192,
+  "conversation_cache_mib": 0,
+  "all_calls_cold_reused_zero": true,
+  "summary": {
+    "mtp": {
+      "gsq_kqall0": {
+        "n_reps": 3,
+        "all_reused_zero": true,
+        "p18k_shas": [
+          "e5d78b0048e2",
+          "e5d78b0048e2",
+          "e5d78b0048e2"
+        ],
+        "p18k_content_shas": [
+          "f017e96f0296",
+          "f017e96f0296",
+          "f017e96f0296"
+        ],
+        "p18k_lens": [
+          308,
+          308,
+          308
+        ],
+        "p18k_exact_3of3": true,
+        "p18k_needle_exact_all": true,
+        "p18k_code_exact_all": true,
+        "med_pp8192_tps": 2959.3,
+        "med_pp18k_tps": 3583.0,
+        "med_pp24k_tps": 3828.5,
+        "med_pp45k_tps": 3864.0,
+        "med_tg128_tps": 230.2,
+        "med_p18k_dec_tps": 375.7,
+        "med_cur_p1_dec_tps": 295.2,
+        "med_cur_p2_dec_tps": 226.5,
+        "med_cur_mean_tps": 260.8,
+        "med_tok_per_round": 2.863,
+        "med_acc_rate": 0.5805,
+        "med_power_w": 370.0,
+        "min_free_vram_mib": 6369.0,
+        "total_evictions": 0,
+        "max_tdrs": 0
+      },
+      "gsq_kqall1": {
+        "n_reps": 3,
+        "all_reused_zero": true,
+        "p18k_shas": [
+          "c96f82ad28d0",
+          "c96f82ad28d0",
+          "c96f82ad28d0"
+        ],
+        "p18k_content_shas": [
+          "7bbdc404b6fc",
+          "7bbdc404b6fc",
+          "7bbdc404b6fc"
+        ],
+        "p18k_lens": [
+          255,
+          255,
+          255
+        ],
+        "p18k_exact_3of3": true,
+        "p18k_needle_exact_all": true,
+        "p18k_code_exact_all": true,
+        "med_pp8192_tps": 3452.6,
+        "med_pp18k_tps": 3678.2,
+        "med_pp24k_tps": 3857.9,
+        "med_pp45k_tps": 3875.0,
+        "med_tg128_tps": 254.0,
+        "med_p18k_dec_tps": 379.0,
+        "med_cur_p1_dec_tps": 277.6,
+        "med_cur_p2_dec_tps": 229.2,
+        "med_cur_mean_tps": 253.5,
+        "med_tok_per_round": 2.785,
+        "med_acc_rate": 0.5695,
+        "med_power_w": 370.0,
+        "min_free_vram_mib": 6369.0,
+        "total_evictions": 0,
+        "max_tdrs": 0
+      }
+    },
+    "nospec": {
+      "gsq_kqall0": {
+        "n_reps": 3,
+        "all_reused_zero": true,
+        "p18k_shas": [
+          "e5d78b0048e2",
+          "e5d78b0048e2",
+          "e5d78b0048e2"
+        ],
+        "p18k_lens": [
+          308,
+          308,
+          308
+        ],
+        "p18k_exact_3of3": true,
+        "med_pp18k_tps": 3433.7,
+        "med_tg128_tps": 153.3,
+        "med_p18k_dec_tps": 148.0,
+        "med_power_w": 372.0,
+        "total_evictions": 0,
+        "max_tdrs": 0
+      },
+      "gsq_kqall1": {
+        "n_reps": 3,
+        "all_reused_zero": true,
+        "p18k_shas": [
+          "c96f82ad28d0",
+          "c96f82ad28d0",
+          "c96f82ad28d0"
+        ],
+        "p18k_lens": [
+          255,
+          255,
+          255
+        ],
+        "p18k_exact_3of3": true,
+        "med_pp18k_tps": 3434.3,
+        "med_tg128_tps": 152.2,
+        "med_p18k_dec_tps": 144.7,
+        "med_power_w": 373.0,
+        "total_evictions": 0,
+        "max_tdrs": 0
+      }
+    }
+  },
+  "mtp_rounds": [
+    {
+      "arm": "gsq_kqall0",
+      "rep": 1,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+      },
+      "all_calls_reused_zero": true,
+      "pp8192": {
+        "ptok": 8208,
+        "reused": 0,
+        "read": 8208,
+        "pp_ms": 3072,
+        "pp_tps": 2671.5,
+        "ctok": 16,
+        "dec_ms": 56,
+        "dec_tps": 287.0,
+        "acc": 12,
+        "prop": 19,
+        "acc_rate": 0.6316,
+        "rounds": 4,
+        "avg_tok_per_round": 4.0,
+        "avg_acc_len": 3.0
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 142,
+        "pp_tps": 464.3,
+        "ctok": 128,
+        "dec_ms": 556,
+        "dec_tps": 230.2,
+        "acc": 69,
+        "prop": 133,
+        "acc_rate": 0.5188,
+        "rounds": 59,
+        "avg_tok_per_round": 2.169,
+        "avg_acc_len": 1.169
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5070,
+        "pp_tps": 3583.0,
+        "ctok": 127,
+        "dec_ms": 313,
+        "dec_tps": 405.9,
+        "acc": 103,
+        "prop": 130,
+        "acc_rate": 0.7923,
+        "rounds": 24,
+        "avg_tok_per_round": 5.292,
+        "avg_acc_len": 4.292,
+        "p18k_sha12": "e5d78b0048e2",
+        "p18k_output_sha256": "e5d78b0048e2eb7999e9192de6cf299a6bec7eab6c8b17d324629c2c95913891",
+        "p18k_content_sha12": "f017e96f0296",
+        "p18k_reasoning_sha12": "fe12814b9ee4",
+        "p18k_len": 308,
+        "p18k_content_len": 249,
+        "p18k_reasoning_len": 59,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6259,
+        "pp_tps": 3828.5,
+        "ctok": 921,
+        "dec_ms": 3120,
+        "dec_tps": 295.19,
+        "acc": 642,
+        "prop": 978,
+        "acc_rate": 0.6564,
+        "rounds": 279,
+        "avg_tok_per_round": 3.301,
+        "avg_acc_len": 2.301,
+        "segments": 2,
+        "reused": 0,
+        "read": 23962
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11741,
+        "pp_tps": 3864.0,
+        "ctok": 1006,
+        "dec_ms": 4442,
+        "dec_tps": 226.47,
+        "acc": 612,
+        "prop": 1211,
+        "acc_rate": 0.5054,
+        "rounds": 394,
+        "avg_tok_per_round": 2.553,
+        "avg_acc_len": 1.553,
+        "segments": 2,
+        "reused": 0,
+        "read": 45368
+      },
+      "cur_mean_tps": 260.83,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.863,
+        "avg_acc_len": 1.863,
+        "acc_rate": 0.5729
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 276572,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.13,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 14,
+        "med_power_w": 370.0,
+        "max_power_w": 440.0,
+        "med_gfx_clk_mhz": 2867.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6369.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall1",
+      "rep": 1,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+        "STRATA_RDNA_KQ_ALL": "1"
+      },
+      "all_calls_reused_zero": true,
+      "pp8192": {
+        "ptok": 8201,
+        "reused": 0,
+        "read": 8201,
+        "pp_ms": 2481,
+        "pp_tps": 3306.2,
+        "ctok": 16,
+        "dec_ms": 73,
+        "dec_tps": 220.3,
+        "acc": 10,
+        "prop": 24,
+        "acc_rate": 0.4167,
+        "rounds": 6,
+        "avg_tok_per_round": 2.667,
+        "avg_acc_len": 1.667
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 133,
+        "pp_tps": 494.7,
+        "ctok": 128,
+        "dec_ms": 513,
+        "dec_tps": 249.4,
+        "acc": 77,
+        "prop": 128,
+        "acc_rate": 0.6016,
+        "rounds": 51,
+        "avg_tok_per_round": 2.51,
+        "avg_acc_len": 1.51
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4923,
+        "pp_tps": 3689.7,
+        "ctok": 101,
+        "dec_ms": 267,
+        "dec_tps": 379.0,
+        "acc": 79,
+        "prop": 107,
+        "acc_rate": 0.7383,
+        "rounds": 22,
+        "avg_tok_per_round": 4.591,
+        "avg_acc_len": 3.591,
+        "p18k_sha12": "c96f82ad28d0",
+        "p18k_output_sha256": "c96f82ad28d0544b57f771698b017c90e76da98e527a010ca294698dc6390381",
+        "p18k_content_sha12": "7bbdc404b6fc",
+        "p18k_reasoning_sha12": "65884083e813",
+        "p18k_len": 255,
+        "p18k_content_len": 237,
+        "p18k_reasoning_len": 18,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6211,
+        "pp_tps": 3857.9,
+        "ctok": 913,
+        "dec_ms": 3289,
+        "dec_tps": 277.59,
+        "acc": 614,
+        "prop": 978,
+        "acc_rate": 0.6278,
+        "rounds": 299,
+        "avg_tok_per_round": 3.054,
+        "avg_acc_len": 2.054,
+        "segments": 2,
+        "reused": 0,
+        "read": 23962
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11704,
+        "pp_tps": 3876.1,
+        "ctok": 1006,
+        "dec_ms": 4385,
+        "dec_tps": 229.42,
+        "acc": 615,
+        "prop": 1180,
+        "acc_rate": 0.5212,
+        "rounds": 391,
+        "avg_tok_per_round": 2.573,
+        "avg_acc_len": 1.573,
+        "segments": 2,
+        "reused": 0,
+        "read": 45368
+      },
+      "cur_mean_tps": 253.5,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.781,
+        "avg_acc_len": 1.781,
+        "acc_rate": 0.5695
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 303612,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.13,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 370.0,
+        "max_power_w": 431.0,
+        "med_gfx_clk_mhz": 2851.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6369.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall1",
+      "rep": 2,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+        "STRATA_RDNA_KQ_ALL": "1"
+      },
+      "all_calls_reused_zero": true,
+      "pp8192": {
+        "ptok": 8173,
+        "reused": 0,
+        "read": 8173,
+        "pp_ms": 2335,
+        "pp_tps": 3499.7,
+        "ctok": 16,
+        "dec_ms": 79,
+        "dec_tps": 203.4,
+        "acc": 10,
+        "prop": 27,
+        "acc_rate": 0.3704,
+        "rounds": 6,
+        "avg_tok_per_round": 2.667,
+        "avg_acc_len": 1.667
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 136,
+        "pp_tps": 484.4,
+        "ctok": 128,
+        "dec_ms": 502,
+        "dec_tps": 255.0,
+        "acc": 78,
+        "prop": 129,
+        "acc_rate": 0.6047,
+        "rounds": 50,
+        "avg_tok_per_round": 2.56,
+        "avg_acc_len": 1.56
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4938,
+        "pp_tps": 3678.2,
+        "ctok": 101,
+        "dec_ms": 249,
+        "dec_tps": 404.8,
+        "acc": 82,
+        "prop": 103,
+        "acc_rate": 0.7961,
+        "rounds": 19,
+        "avg_tok_per_round": 5.316,
+        "avg_acc_len": 4.316,
+        "p18k_sha12": "c96f82ad28d0",
+        "p18k_output_sha256": "c96f82ad28d0544b57f771698b017c90e76da98e527a010ca294698dc6390381",
+        "p18k_content_sha12": "7bbdc404b6fc",
+        "p18k_reasoning_sha12": "65884083e813",
+        "p18k_len": 255,
+        "p18k_content_len": 237,
+        "p18k_reasoning_len": 18,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6193,
+        "pp_tps": 3868.9,
+        "ctok": 913,
+        "dec_ms": 3257,
+        "dec_tps": 280.32,
+        "acc": 626,
+        "prop": 1042,
+        "acc_rate": 0.6008,
+        "rounds": 287,
+        "avg_tok_per_round": 3.181,
+        "avg_acc_len": 2.181,
+        "segments": 2,
+        "reused": 0,
+        "read": 23962
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11708,
+        "pp_tps": 3875.0,
+        "ctok": 1006,
+        "dec_ms": 4390,
+        "dec_tps": 229.16,
+        "acc": 624,
+        "prop": 1222,
+        "acc_rate": 0.5106,
+        "rounds": 382,
+        "avg_tok_per_round": 2.634,
+        "avg_acc_len": 1.634,
+        "segments": 2,
+        "reused": 0,
+        "read": 45368
+      },
+      "cur_mean_tps": 254.74,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.868,
+        "avg_acc_len": 1.868,
+        "acc_rate": 0.5521
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 294278,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.13,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 375.0,
+        "max_power_w": 419.0,
+        "med_gfx_clk_mhz": 2849.0,
+        "peak_junc_c": 85.0,
+        "min_free_vram_mib": 6369.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall0",
+      "rep": 2,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+      },
+      "all_calls_reused_zero": true,
+      "pp8192": {
+        "ptok": 8218,
+        "reused": 0,
+        "read": 8218,
+        "pp_ms": 2527,
+        "pp_tps": 3252.0,
+        "ctok": 16,
+        "dec_ms": 51,
+        "dec_tps": 312.0,
+        "acc": 12,
+        "prop": 14,
+        "acc_rate": 0.8571,
+        "rounds": 4,
+        "avg_tok_per_round": 4.0,
+        "avg_acc_len": 3.0
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 142,
+        "pp_tps": 464.5,
+        "ctok": 128,
+        "dec_ms": 540,
+        "dec_tps": 236.8,
+        "acc": 77,
+        "prop": 149,
+        "acc_rate": 0.5168,
+        "rounds": 51,
+        "avg_tok_per_round": 2.51,
+        "avg_acc_len": 1.51
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4925,
+        "pp_tps": 3688.1,
+        "ctok": 127,
+        "dec_ms": 338,
+        "dec_tps": 375.7,
+        "acc": 99,
+        "prop": 134,
+        "acc_rate": 0.7388,
+        "rounds": 28,
+        "avg_tok_per_round": 4.536,
+        "avg_acc_len": 3.536,
+        "p18k_sha12": "e5d78b0048e2",
+        "p18k_output_sha256": "e5d78b0048e2eb7999e9192de6cf299a6bec7eab6c8b17d324629c2c95913891",
+        "p18k_content_sha12": "f017e96f0296",
+        "p18k_reasoning_sha12": "fe12814b9ee4",
+        "p18k_len": 308,
+        "p18k_content_len": 249,
+        "p18k_reasoning_len": 59,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6211,
+        "pp_tps": 3857.8,
+        "ctok": 901,
+        "dec_ms": 3256,
+        "dec_tps": 276.72,
+        "acc": 608,
+        "prop": 911,
+        "acc_rate": 0.6674,
+        "rounds": 293,
+        "avg_tok_per_round": 3.075,
+        "avg_acc_len": 2.075,
+        "segments": 2,
+        "reused": 0,
+        "read": 23962
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11697,
+        "pp_tps": 3878.6,
+        "ctok": 1006,
+        "dec_ms": 4649,
+        "dec_tps": 216.39,
+        "acc": 585,
+        "prop": 1144,
+        "acc_rate": 0.5114,
+        "rounds": 421,
+        "avg_tok_per_round": 2.39,
+        "avg_acc_len": 1.39,
+        "segments": 2,
+        "reused": 0,
+        "read": 45368
+      },
+      "cur_mean_tps": 246.56,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.671,
+        "avg_acc_len": 1.671,
+        "acc_rate": 0.5805
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 261111,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.14,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 369.0,
+        "max_power_w": 431.0,
+        "med_gfx_clk_mhz": 2853.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6369.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall0",
+      "rep": 3,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+      },
+      "all_calls_reused_zero": true,
+      "pp8192": {
+        "ptok": 8167,
+        "reused": 0,
+        "read": 8167,
+        "pp_ms": 2760,
+        "pp_tps": 2959.3,
+        "ctok": 16,
+        "dec_ms": 92,
+        "dec_tps": 173.9,
+        "acc": 9,
+        "prop": 29,
+        "acc_rate": 0.3103,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 136,
+        "pp_tps": 485.7,
+        "ctok": 128,
+        "dec_ms": 572,
+        "dec_tps": 223.8,
+        "acc": 68,
+        "prop": 126,
+        "acc_rate": 0.5397,
+        "rounds": 60,
+        "avg_tok_per_round": 2.133,
+        "avg_acc_len": 1.133
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5316,
+        "pp_tps": 3417.0,
+        "ctok": 127,
+        "dec_ms": 348,
+        "dec_tps": 364.5,
+        "acc": 99,
+        "prop": 136,
+        "acc_rate": 0.7279,
+        "rounds": 28,
+        "avg_tok_per_round": 4.536,
+        "avg_acc_len": 3.536,
+        "p18k_sha12": "e5d78b0048e2",
+        "p18k_output_sha256": "e5d78b0048e2eb7999e9192de6cf299a6bec7eab6c8b17d324629c2c95913891",
+        "p18k_content_sha12": "f017e96f0296",
+        "p18k_reasoning_sha12": "fe12814b9ee4",
+        "p18k_len": 308,
+        "p18k_content_len": 249,
+        "p18k_reasoning_len": 59,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6544,
+        "pp_tps": 3661.5,
+        "ctok": 939,
+        "dec_ms": 3087,
+        "dec_tps": 304.18,
+        "acc": 661,
+        "prop": 973,
+        "acc_rate": 0.6793,
+        "rounds": 278,
+        "avg_tok_per_round": 3.378,
+        "avg_acc_len": 2.378,
+        "segments": 2,
+        "reused": 0,
+        "read": 23962
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11980,
+        "pp_tps": 3787.0,
+        "ctok": 1006,
+        "dec_ms": 4381,
+        "dec_tps": 229.63,
+        "acc": 621,
+        "prop": 1216,
+        "acc_rate": 0.5107,
+        "rounds": 385,
+        "avg_tok_per_round": 2.613,
+        "avg_acc_len": 1.613,
+        "segments": 2,
+        "reused": 0,
+        "read": 45368
+      },
+      "cur_mean_tps": 266.9,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.934,
+        "avg_acc_len": 1.934,
+        "acc_rate": 0.5857
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 292548,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 13.15,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 14,
+        "med_power_w": 374.0,
+        "max_power_w": 417.0,
+        "med_gfx_clk_mhz": 2840.0,
+        "peak_junc_c": 85.0,
+        "min_free_vram_mib": 6385.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall1",
+      "rep": 3,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+        "STRATA_RDNA_KQ_ALL": "1"
+      },
+      "all_calls_reused_zero": true,
+      "pp8192": {
+        "ptok": 8163,
+        "reused": 0,
+        "read": 8163,
+        "pp_ms": 2364,
+        "pp_tps": 3452.6,
+        "ctok": 16,
+        "dec_ms": 84,
+        "dec_tps": 191.0,
+        "acc": 9,
+        "prop": 25,
+        "acc_rate": 0.36,
+        "rounds": 7,
+        "avg_tok_per_round": 2.286,
+        "avg_acc_len": 1.286
+      },
+      "tg128": {
+        "ptok": 66,
+        "reused": 0,
+        "read": 66,
+        "pp_ms": 131,
+        "pp_tps": 503.4,
+        "ctok": 128,
+        "dec_ms": 504,
+        "dec_tps": 254.0,
+        "acc": 78,
+        "prop": 126,
+        "acc_rate": 0.619,
+        "rounds": 50,
+        "avg_tok_per_round": 2.56,
+        "avg_acc_len": 1.56
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 4946,
+        "pp_tps": 3672.2,
+        "ctok": 101,
+        "dec_ms": 269,
+        "dec_tps": 375.9,
+        "acc": 79,
+        "prop": 107,
+        "acc_rate": 0.7383,
+        "rounds": 22,
+        "avg_tok_per_round": 4.591,
+        "avg_acc_len": 3.591,
+        "p18k_sha12": "c96f82ad28d0",
+        "p18k_output_sha256": "c96f82ad28d0544b57f771698b017c90e76da98e527a010ca294698dc6390381",
+        "p18k_content_sha12": "7bbdc404b6fc",
+        "p18k_reasoning_sha12": "65884083e813",
+        "p18k_len": 255,
+        "p18k_content_len": 237,
+        "p18k_reasoning_len": 18,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "cur_p1": {
+        "ptok": 23962,
+        "pp_ms": 6212,
+        "pp_tps": 3857.1,
+        "ctok": 913,
+        "dec_ms": 3303,
+        "dec_tps": 276.42,
+        "acc": 614,
+        "prop": 975,
+        "acc_rate": 0.6297,
+        "rounds": 299,
+        "avg_tok_per_round": 3.054,
+        "avg_acc_len": 2.054,
+        "segments": 2,
+        "reused": 0,
+        "read": 23962
+      },
+      "cur_p2": {
+        "ptok": 45368,
+        "pp_ms": 11727,
+        "pp_tps": 3868.7,
+        "ctok": 1006,
+        "dec_ms": 4400,
+        "dec_tps": 228.64,
+        "acc": 616,
+        "prop": 1179,
+        "acc_rate": 0.5225,
+        "rounds": 390,
+        "avg_tok_per_round": 2.579,
+        "avg_acc_len": 1.579,
+        "segments": 2,
+        "reused": 0,
+        "read": 45368
+      },
+      "cur_mean_tps": 252.53,
+      "mtp_summary": {
+        "avg_tok_per_round": 2.785,
+        "avg_acc_len": 1.785,
+        "acc_rate": 0.571
+      },
+      "meta": {
+        "startup_vram_free_mib": 8890,
+        "ple_probe_rows_s": 288140,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "host_ram_gib": {
+        "ws_gib": 12.13,
+        "priv_gib": 27.24
+      },
+      "telemetry": {
+        "n_samples": 15,
+        "n_active": 15,
+        "med_power_w": 362.0,
+        "max_power_w": 427.0,
+        "med_gfx_clk_mhz": 2841.0,
+        "peak_junc_c": 87.0,
+        "min_free_vram_mib": 6369.0,
+        "max_tdrs": 0
+      }
+    }
+  ],
+  "nospec_rounds": [
+    {
+      "arm": "gsq_kqall0",
+      "rep": 1,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+      },
+      "all_calls_reused_zero": true,
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 299,
+        "pp_tps": 223.7,
+        "ctok": 128,
+        "dec_ms": 835,
+        "dec_tps": 153.3,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5341,
+        "pp_tps": 3400.9,
+        "ctok": 127,
+        "dec_ms": 867,
+        "dec_tps": 146.4,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 127,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0,
+        "p18k_sha12": "e5d78b0048e2",
+        "p18k_output_sha256": "e5d78b0048e2eb7999e9192de6cf299a6bec7eab6c8b17d324629c2c95913891",
+        "p18k_content_sha12": "f017e96f0296",
+        "p18k_reasoning_sha12": "fe12814b9ee4",
+        "p18k_len": 308,
+        "p18k_content_len": 249,
+        "p18k_reasoning_len": 59,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 274099,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 372.0,
+        "max_power_w": 378.0,
+        "med_gfx_clk_mhz": 2855.0,
+        "peak_junc_c": 78.0,
+        "min_free_vram_mib": 7008.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall1",
+      "rep": 1,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+        "STRATA_RDNA_KQ_ALL": "1"
+      },
+      "all_calls_reused_zero": true,
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 303,
+        "pp_tps": 221.2,
+        "ctok": 128,
+        "dec_ms": 878,
+        "dec_tps": 145.7,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5235,
+        "pp_tps": 3469.5,
+        "ctok": 101,
+        "dec_ms": 698,
+        "dec_tps": 144.7,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 101,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0,
+        "p18k_sha12": "c96f82ad28d0",
+        "p18k_output_sha256": "c96f82ad28d0544b57f771698b017c90e76da98e527a010ca294698dc6390381",
+        "p18k_content_sha12": "7bbdc404b6fc",
+        "p18k_reasoning_sha12": "65884083e813",
+        "p18k_len": 255,
+        "p18k_content_len": 237,
+        "p18k_reasoning_len": 18,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 261440,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 363.0,
+        "max_power_w": 369.0,
+        "med_gfx_clk_mhz": 2826.0,
+        "peak_junc_c": 77.0,
+        "min_free_vram_mib": 7008.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall1",
+      "rep": 2,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+        "STRATA_RDNA_KQ_ALL": "1"
+      },
+      "all_calls_reused_zero": true,
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 288,
+        "pp_tps": 232.6,
+        "ctok": 128,
+        "dec_ms": 828,
+        "dec_tps": 154.6,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5289,
+        "pp_tps": 3434.3,
+        "ctok": 101,
+        "dec_ms": 698,
+        "dec_tps": 144.7,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 101,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0,
+        "p18k_sha12": "c96f82ad28d0",
+        "p18k_output_sha256": "c96f82ad28d0544b57f771698b017c90e76da98e527a010ca294698dc6390381",
+        "p18k_content_sha12": "7bbdc404b6fc",
+        "p18k_reasoning_sha12": "65884083e813",
+        "p18k_len": 255,
+        "p18k_content_len": 237,
+        "p18k_reasoning_len": 18,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 284107,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 2,
+        "n_active": 2,
+        "med_power_w": 383.5,
+        "max_power_w": 385.0,
+        "med_gfx_clk_mhz": 3048.0,
+        "peak_junc_c": 74.0,
+        "min_free_vram_mib": 7008.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall0",
+      "rep": 2,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+      },
+      "all_calls_reused_zero": true,
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 292,
+        "pp_tps": 229.6,
+        "ctok": 128,
+        "dec_ms": 826,
+        "dec_tps": 154.9,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5277,
+        "pp_tps": 3442.2,
+        "ctok": 127,
+        "dec_ms": 850,
+        "dec_tps": 149.4,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 127,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0,
+        "p18k_sha12": "e5d78b0048e2",
+        "p18k_output_sha256": "e5d78b0048e2eb7999e9192de6cf299a6bec7eab6c8b17d324629c2c95913891",
+        "p18k_content_sha12": "f017e96f0296",
+        "p18k_reasoning_sha12": "fe12814b9ee4",
+        "p18k_len": 308,
+        "p18k_content_len": 249,
+        "p18k_reasoning_len": 59,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 303259,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 377.0,
+        "max_power_w": 384.0,
+        "med_gfx_clk_mhz": 2877.0,
+        "peak_junc_c": 77.0,
+        "min_free_vram_mib": 7008.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall0",
+      "rep": 3,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+      },
+      "all_calls_reused_zero": true,
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 292,
+        "pp_tps": 229.6,
+        "ctok": 128,
+        "dec_ms": 836,
+        "dec_tps": 153.1,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5290,
+        "pp_tps": 3433.7,
+        "ctok": 127,
+        "dec_ms": 858,
+        "dec_tps": 148.0,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 127,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0,
+        "p18k_sha12": "e5d78b0048e2",
+        "p18k_output_sha256": "e5d78b0048e2eb7999e9192de6cf299a6bec7eab6c8b17d324629c2c95913891",
+        "p18k_content_sha12": "f017e96f0296",
+        "p18k_reasoning_sha12": "fe12814b9ee4",
+        "p18k_len": 308,
+        "p18k_content_len": 249,
+        "p18k_reasoning_len": 59,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 285219,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 369.0,
+        "max_power_w": 387.0,
+        "med_gfx_clk_mhz": 3025.0,
+        "peak_junc_c": 78.0,
+        "min_free_vram_mib": 7008.0,
+        "max_tdrs": 0
+      }
+    },
+    {
+      "arm": "gsq_kqall1",
+      "rep": 3,
+      "env": {
+        "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+        "STRATA_RDNA_KQ_ALL": "1"
+      },
+      "all_calls_reused_zero": true,
+      "tg128": {
+        "ptok": 67,
+        "reused": 0,
+        "read": 67,
+        "pp_ms": 289,
+        "pp_tps": 232.2,
+        "ctok": 128,
+        "dec_ms": 841,
+        "dec_tps": 152.2,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 128,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0
+      },
+      "p18k": {
+        "ptok": 18164,
+        "reused": 0,
+        "read": 18164,
+        "pp_ms": 5331,
+        "pp_tps": 3407.1,
+        "ctok": 101,
+        "dec_ms": 701,
+        "dec_tps": 144.0,
+        "acc": 0,
+        "prop": 0,
+        "acc_rate": 0.0,
+        "rounds": 101,
+        "avg_tok_per_round": 1.0,
+        "avg_acc_len": 0.0,
+        "p18k_sha12": "c96f82ad28d0",
+        "p18k_output_sha256": "c96f82ad28d0544b57f771698b017c90e76da98e527a010ca294698dc6390381",
+        "p18k_content_sha12": "7bbdc404b6fc",
+        "p18k_reasoning_sha12": "65884083e813",
+        "p18k_len": 255,
+        "p18k_content_len": 237,
+        "p18k_reasoning_len": 18,
+        "needle_exact": true,
+        "code_exact": true
+      },
+      "meta": {
+        "startup_vram_free_mib": 9507,
+        "ple_probe_rows_s": 285046,
+        "evictions": 0,
+        "resident_10240": true,
+        "lt_lines": [
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)",
+          "prefill gemm: hipBLASLt tuning enabled (75 rows, gfx1100, version 100500)"
+        ]
+      },
+      "telemetry": {
+        "n_samples": 4,
+        "n_active": 3,
+        "med_power_w": 373.0,
+        "max_power_w": 386.0,
+        "med_gfx_clk_mhz": 2858.0,
+        "peak_junc_c": 79.0,
+        "min_free_vram_mib": 7008.0,
+        "max_tdrs": 0
+      }
+    }
+  ]
+}

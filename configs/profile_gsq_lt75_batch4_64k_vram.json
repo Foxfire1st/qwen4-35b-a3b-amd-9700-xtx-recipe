@@ -2,7 +2,8 @@
   "name": "profile_gsq_lt75_batch4_64k_vram",
   "description": "Best multi-session profile on RX 7900 XTX (24 GiB) running GSQ-RCO IQ3_XXS + Dec-7 Q4_0 MTP: 4 concurrent 64K sessions (256K total) 100% all-in-VRAM (zero WDDM tiering cliff!), 263.9 tok/s true lockstep aggregate decode (0.97x vs 46K solo / 1.39x vs 256K solo), 72.2 tok/s/slot, and 2,548 MiB free VRAM.",
   "env": {
-    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt"
+    "STRATA_HIPBLASLT_TUNING": "$RECIPE_DIR/tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt",
+    "STRATA_RDNA_KQ_ALL": "1"
   },
   "cli_args": [
     "serve",

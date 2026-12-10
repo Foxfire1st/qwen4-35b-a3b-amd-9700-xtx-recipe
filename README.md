@@ -12,9 +12,10 @@ This repository is a **frozen, reproducible engine recipe** built on upstream [`
 
 **Measured reality on one AMD Radeon RX 7900 XTX (Windows 11, stock Adrenalin CLR, `+15%` AMD Power Limit disclosed — `~370–410 W` sustained / `441–449 W` peak in `N=3` interleaved runs, up to `470 W` in single runs):**
 
-- **Primary `1`-env `GSQ-RCO + LT75 + Dec-7 Q4_0` (`configs/profile_gsq_lt75_128k.json`, `--prefill 8192`, `--spec-min-p 0.50`):**
+- **Primary `GSQ-RCO + LT75 + STRATA_RDNA_KQ_ALL=1 + Dec-7 Q4_0` (`configs/profile_gsq_lt75_128k.json`, `--prefill 8192`, `--spec-min-p 0.50`):**
+  - **Determinism + FP64 accuracy fix (`STRATA_RDNA_KQ_ALL=1`):** Earlier GSQ-RCO configs (without `STRATA_RDNA_KQ_ALL=1`) produced run-to-run varying greedy output whenever speculative verify width crossed `T <= 3` vs `T >= 4`, because GSQ-RCO's **71 `Q4_K`/`Q5_K` dense tensors** routed `T <= 3` to `native_mmvq` and `T >= 4` to `rdna_kq_mmvq2` (`max_abs = 1.014` full-model logit diff on `rec[1]`). Enabling `STRATA_RDNA_KQ_ALL=1` routes all `T = 1..16` uniformly through `rdna_kq_mmvq2`, achieving **`0 / 248,320` logit diffs across `T = 1..16`**, **closer CPU FP64 accuracy** (`Q4_K l2_rel = 8.93e-8` vs `1.37e-7`; `Q5_K l2_rel = 1.06e-7` vs `1.35e-7`), and **`+0.0000` delta** on `22K` raw-text PPL (`3.0656`). *(Unsloth `UD-IQ3_XXS` has `0` `Q4_K`/`Q5_K` dense tensors and is unaffected.)* Because greedy trajectories shift (active `p18k` anchor **`c96f82ad28d0`**, `len=255`, superseding `e5d78b0048e2`, `len=308`), probe speed differences between `KQ_ALL=0` and `KQ_ALL=1` are **not** a speedup claim — see the clean cold `N=3` interleaved comparison below.
   - **Firm advantages (VRAM & context reach):** **`~2.3 GiB`** extra free VRAM (`11.28` vs `13.20 GiB` experts, `-14.5%`, + `1.26` vs `1.61 GiB` dense slab) -> **`~5.3 GiB`** free at `128K` all-VRAM (`8.89 GiB` startup at `kv=20K`), **`448K` all-VRAM solo**, **`2×128K` all-VRAM**, and **`4×64K` all-VRAM** (`0` evictions, `0` TDRs).
-  - **In-sample & out-of-sample speed (equal Dec-7 `Q4_0`, `p = 0.50`):** On the in-sample `cur_mean` benchmark (`N=3` median), GSQ-RCO hits **`257.4 tok/s`** (`298.4` 24K / `217.8` 45K, **`+7.1%`** vs Unsloth `240.4 tok/s`, `396.4 tok/s` `p18k`, `3,417–3,846 tok/s` prefill), while Unsloth stays faster on **`p18k`** (`439.2` vs `396.4 tok/s`, `-9.7%`) and **`pp45k`** (`3,949.5` vs `3,846.1 tok/s`). **Out-of-sample reversal:** On a held-out 4-turn coding session at equal settings (`Dec-7 Q4_0`, `p=0.50`), **Unsloth was `2.6%` faster (`221.3` vs `215.7 tok/s`, `-2.5%` for GSQ-RCO)** — so the decode lead is workload-dependent. GSQ-RCO's firm advantages are `~2.3 GiB` extra free VRAM and `448K` / `4×64K` all-VRAM reach, at `+0.85%..+3.1%` heavy-tail mean PPL.
+  - **In-sample & out-of-sample speed (equal Dec-7 `Q4_0`, `p = 0.50`):** In the clean **cold `N=3` interleaved** (`--conversation-cache-mib 0`, `reused = 0`) benchmark under **`STRATA_RDNA_KQ_ALL=1`**, GSQ-RCO hits **`253.5 tok/s`** `cur_mean` (`277.6` 24K / `229.2` 45K), **`379.0 tok/s`** `p18k` (`c96f82ad28d0`, `3/3` exact), **`254.0 tok/s`** `tg128`, **`3,452.6–3,875.0 tok/s`** prefill (`pp8k..pp45k`), and `152.2 / 144.7 tok/s` `nospec` (`T=1`). *(Earlier superseded `KQ_ALL=0` runs measured `257.4–260.8 tok/s` `cur_mean` vs Unsloth `240.4 tok/s`, while Unsloth stayed faster on `p18k` [`439.2` vs `396.4`], `pp45k` [`3,949.5` vs `3,846.1`], and a held-out 4-turn coding session [`221.3` vs `215.7 tok/s`, `-2.5%` for GSQ-RCO] — confirming decode ranking is workload-dependent and GSQ-RCO's firm advantages are `~2.3 GiB` extra free VRAM and `448K` / `4×64K` all-VRAM reach, at `+0.85%..+3.1%` heavy-tail mean PPL.)*
 - **Separate attribution of gains (no double-counting):**
   - **Dec-7 `Q4_0` MTP repack (`scripts/repack_mtp_q4_0.py`, zero C++):** Lifts `cur_mean` **`+5.9%`** on GSQ-RCO (`242.9 -> 257.4`, `p18k +14.7%`) and **`+8.6%`** on Unsloth (`221.4 -> 240.4`, `p18k +15.0%` `381.9 -> 439.2`, `a1b3dfaa02f6` exact). On the held-out 4-turn coding session (`27.9K -> 76.9K` ctx), `--spec-min-p 0.50` vs `0.35` on **Unsloth** produced byte-identical output across all 4 turns and won `4/4` turns (**`+2.5%`**, `221.3 vs 215.8 tok/s`); on **GSQ-RCO**, `p=0.50` vs `0.35` produced different output streams (`215.7 vs 216.3 tok/s`, `p=0.50` won `1/4` turns, not strictly like-for-like). Recommended `--spec-min-p`: **`0.50`** for Unsloth (`4/4` OOS win) and **`0.50` (structured) / `0.35` (free-form coding)** for GSQ-RCO.
   - **Patch `0022` C++ kernels alone (Dec-5 `p = 0.35`, `N=3`):** **`+1.9%`** `cur_mean` (`238.3 -> 242.9`, `p2 +7.3%`), **`+3.0%`** `p18k` (`335.4 -> 345.6`), **`T=10` `-5.4%` (`-1.07 ms`)**, **`T=16` `-2.5%` (`-0.60 ms`)**, `nospec` flat (`153.8/148.8 -> 154.1/148.1`). **Explicit disclosure:** short-prompt `tg128` regressed **`-12.5%`** (`259.4 [239.5..263.2]` -> `226.9 [223.2..235.7]`), tracking the acceptance-length drop (`2.51 -> 2.25 tok/rd`, `-10.4%`) after Target #2's 1-ULP trajectory shift plus `T >= 4` GDN fusion fusing `10/30` layers at `T <= 3` vs `30/30` at `T >= 4`.
@@ -43,7 +44,7 @@ This repository is a **frozen, reproducible engine recipe** built on upstream [`
 | **Primary Model & Quant** | [`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) **`IQ3_XXS`** (Apache-2.0, `15.54 GB` shard1 + `40.96 GB` `ngram/Qwen4-35B-A3B-ngram-BF16.gguf`, packed w/ `iq_pack.py --compat-bf16`, `10,240/10,240` resident experts, `--kv int8`, `--ple-io direct`) |
 | **Alternative Quant Branch** | Branch **`unsloth-ud-iq3-xxs`** (Unsloth `UD-IQ3_XXS` archive; `Patches 0001..0022` are `bit_diff = 0` compatible) |
 | **Drafter (Default)** | Embedded Dec-7 Apache-2.0 MTP repacked `Q4_K -> Q4_0` via [`scripts/repack_mtp_q4_0.py`](scripts/repack_mtp_q4_0.py) (`--spec 7 --spec-min-p 0.50 --lookup-chain 4`) + default-ON MIT `JsonCopyDrafter` |
-| **Recommended Profile** | **`1`-env `LT75` + `--prefill 8192`** (`configs/profile_gsq_lt75_128k.json`, `tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt`) |
+| **Recommended Profile** | **`LT75` + `STRATA_RDNA_KQ_ALL=1` + `--prefill 8192`** (`configs/profile_gsq_lt75_128k.json`, `tuning/gfx1100-hipblaslt-100500-qwen4-2048-75row.txt`; Unsloth uses `1`-env `LT75` only) |
 | **Power Limit** | `+15%` AMD Adrenalin Power Limit (`~370–410 W` sustained / `441–449 W` peak; identical across interleaved arms) |
 | **Verification Manifest** | [`pins.json`](pins.json) + `python3 scripts/verify_pins.py` |
 
@@ -51,9 +52,18 @@ This repository is a **frozen, reproducible engine recipe** built on upstream [`
 
 ## Measured Speed
 
-All GSQ-RCO `Patches 0001..0022` numbers come directly from [`runs/20261209_gsq_rco_stage2b/`](runs/20261209_gsq_rco_stage2b/) (and the prior Unsloth Stock `0.2.26` vs Patched `0001..0020` `N = 3` A-B-C baseline remains archived in [`runs/20261209_step1_interleaved/step1_summary.json`](runs/20261209_step1_interleaved/step1_summary.json)).
+Active `STRATA_RDNA_KQ_ALL=1` cold `N = 3` interleaved numbers come directly from [`runs/20261210_kq_all_determinism/`](runs/20261210_kq_all_determinism/). Earlier `KQ_ALL=0` (superseded for GSQ-RCO) `Patches 0001..0022` attribution runs remain archived in [`runs/20261209_gsq_rco_stage2b/`](runs/20261209_gsq_rco_stage2b/), and the prior Unsloth Stock `0.2.26` vs Patched `0001..0020` `N = 3` A-B-C baseline remains archived in [`runs/20261209_step1_interleaved/step1_summary.json`](runs/20261209_step1_interleaved/step1_summary.json).
 
-### 1. Interleaved `N = 3` BEFORE vs AFTER (`Patch 0022`) vs Dec-7 `Q4_0` vs Unsloth (`--prefill 8192`, `~370–410 W`, `0` Evict, `0` TDR)
+### 1. Active Cold `N = 3` Interleaved: `GSQ-RCO` `STRATA_RDNA_KQ_ALL=1` vs Superseded `KQ_ALL=0` (`--conversation-cache-mib 0`, `reused = 0` on Every Call, `--prefill 8192`, `Dec-7 Q4_0 p=0.50`, `0` Evict, `0` TDR)
+
+> **Important framing:** `STRATA_RDNA_KQ_ALL=1` is a **determinism + FP64 accuracy fix** (`0 / 248,320` logit diffs across `T = 1..16`, closer to FP64, `+0.0000` PPL), **not** a throughput optimization. Because it changes the greedy trajectory on GSQ-RCO's 71 `Q4_K`/`Q5_K` dense tensors (shifting `p18k` from `e5d78b0048e2` `len=308` to **`c96f82ad28d0`** `len=255`), differences in `tg128`/`p18k`/`cur_mean` reflect different generated token streams rather than a kernel speedup (`nospec` `T=1` is `-0.7%..-2.2%`, `cur_mean` is `-2.8%`).
+
+| Arm (`N=3` Medians, Cold `reused=0`, `LT75`, `--prefill 8192`) | `pp8k` | `pp18k` | `pp24k` | `pp45k` | `tg128` | `p18k` dec (`SHA`, `len`, `3/3`) | `cur_mean` (`p1` / `p2`) | `tok/rd` (`acc%`) | `nospec` `tg128` / `p18k` | Free VRAM min / W |
+|---|---:|---:|---:|---:|---:|---|---:|---|---|---|
+| **GSQ Active (`STRATA_RDNA_KQ_ALL=1`)** | `3,452.6` | `3,678.2` | `3,857.9` | `3,875.0` | `254.0` | **`379.0`** (`c96f82ad28d0`, `len=255`) | **`253.5`** (`277.6 / 229.2`) | `2.79` (`57.0%`) | `152.2 / 144.7` | `6,369 MiB` / `370 W` |
+| **GSQ Superseded (`KQ_ALL=0`, non-det across `T<=3/T>=4`)** | `2,959.3` | `3,583.0` | `3,828.5` | `3,864.0` | `230.2` | `375.7` (`e5d78b0048e2`, `len=308`) | `260.8` (`295.2 / 226.5`) | `2.86` (`58.1%`) | `153.3 / 148.0` | `6,369 MiB` / `370 W` |
+
+### 2. Archived Patch-Attribution `N = 3` Matrix (`Patches 0021 -> 0022` & Unsloth Control; GSQ Rows Superseded by `STRATA_RDNA_KQ_ALL=1` Above)
 
 | Arm (`N=3` Medians, `--prefill 8192`) | `pp8k` | `pp18k` | `pp24k` | `pp45k` | `tg128` `[min..max]` | `p18k` dec (SHA `3/3`) | `cur_mean` (`p1` / `p2`) | `tok/rd` (`acc%`) | Free VRAM start / min (MiB) | W (med/max) / Clk |
 |---|---:|---:|---:|---:|---|---:|---:|---|---:|---|
@@ -70,13 +80,13 @@ All GSQ-RCO `Patches 0001..0022` numbers come directly from [`runs/20261209_gsq_
   - **Equal-settings GSQ vs Unsloth (`p=0.50`):** Unsloth **`221.3 tok/s`** vs GSQ-RCO **`215.7 tok/s`** (**`-2.5%` for GSQ-RCO**, reversing the in-sample `+7.1%` lead — decode ranking is workload-dependent).
   - **Per-pack `p=0.50` vs `0.35`:** Unsloth (`3,035 MiB` free at `kv=64K`) produced byte-identical outputs across all 4 turns (`221.3 vs 215.8 tok/s`, **`+2.5%`**, wins `4/4` turns); GSQ-RCO (`8,103 MiB` free at `kv=98K`) produced different output streams across the 4 turns (`215.7 vs 216.3 tok/s`, `p=0.50` won `1/4` turns, not like-for-like).
 
-### 2. Zero-Chat-Template Raw-Text Quality Comparison (`GSQ-RCO IQ3_XXS` vs `Unsloth UD-IQ3_XXS`)
+### 3. Zero-Chat-Template Raw-Text Quality Comparison (`GSQ-RCO IQ3_XXS` vs `Unsloth UD-IQ3_XXS`)
 
 Measured via `strata --serve --short-read 99999` piped with raw `GEN 1 <token_ids>` and `STRATA_LOGPOS` (**ZERO chat template**, `parse_special=False`, `special_token_hits=0`, `bos_prepended=False`, identical token sequences verified across both models; [`runs/20261209_gsq_rco_stage2b/raw_text_ppl_2k6_and_22k.json`](runs/20261209_gsq_rco_stage2b/raw_text_ppl_2k6_and_22k.json)). *(Corpus note: the 22K corpus comprises 9 files from this repo across 3 domains, including 3 Stage 2B patch target files — a clean same-token A/B rather than a general benchmark; the `+0.85%` vs `+3.1%` gap reflects corpus predictability [`median_nll 0.069` vs `0.614`], not a model change.)*
 
 | Raw Corpus | `n_scored` | GSQ-RCO `mean_nll` / **PPL** (`top1`) | Unsloth `mean_nll` / **PPL** (`top1`) | Mean Δ (`gsq - uns`) | Median Δ (`% gsq lower`) | Tail (`p05` / `p95` / `p99` nats) |
 |---|---:|---:|---:|---:|---:|---|
-| **Varied 22K** *(MD prose + Python + C++/HIP)* | `22,000` | `1.12026` / **`3.0656`** (`72.92%`) | `1.11175` / **`3.0397`** (`72.97%`) | **`+0.00851`** (`+0.85%` PPL) | **`-0.000026`** (`55.59%`) | `-0.399` / `+0.443` / `+1.178` |
+| **Varied 22K** *(MD prose + Python + C++/HIP)* | `22,000` | `1.12026` / **`3.0656`** (`72.92%`, `KQ_ALL=1`: `3.0656`, `+0.0000`) | `1.11175` / **`3.0397`** (`72.97%`) | **`+0.00851`** (`+0.85%` PPL) | **`-0.000026`** (`55.59%`) | `-0.399` / `+0.443` / `+1.178` |
 | **Short 2.6K** *(tech prose + Python + HIP)* | `2,599` | `2.08319` / **`8.0300`** (`59.72%`) | `2.05267` / **`7.7887`** (`59.83%`) | **`+0.03052`** (`+3.1%` PPL) | **`-0.000081`** (`55.52%`) | `-0.643` / `+0.814` / `+1.746` |
 
 ---
@@ -110,7 +120,8 @@ All numerical and safety evidence is committed in [`runs/20261209_gsq_rco_stage2
 | **Patch `0022` Target #2 (`IQ2_*` RDNA 3 MoE)** | GSQ-RCO across 8 real `(2048, 512)` layers (`IQ2_XXS`/`IQ2_XS`/`IQ2_S`) | **`1-ULP` FMA-contraction equivalent** (**per-layer kernel `max_abs <= 2.98e-8`**, **full-model logit `KL = 5.83e-14`**, `T`-inv `5/5 True`, exact top-1 `248068`, clean `STRATA_Q4_MOE_RDNA=0` fallback) |
 | **Unsloth `UD-IQ3_XXS` Zero-Regression (`T=1..16`)** | Patches `0001..0022` vs frozen `0001..0020` (`19` records, `35.3M` floats) | **`bit_diff = 0`, `max_abs = 0.0`** + `p18k` SHA **`a1b3dfaa02f6`** exact |
 | **Unit test (`gfx11_extra_test`)** | `clang++ -std=c++20` (linked with `arch_defaults.cpp`) | **`gfx11_extra_test: OK`** (`32` Linux / `34` Windows default table entries, `0` banned flags) |
-| **Greedy `p18k` Determinism (`3/3`)** | GSQ-RCO (`LT75` & `BARE` `pf8192`) & Unsloth (`LT75` & `BARE` `pf8192`) | GSQ-RCO **`e5d78b0048e2`** (`3/3`); Unsloth **`a1b3dfaa02f6`** (`3/3`) |
+| **`STRATA_RDNA_KQ_ALL=1` Determinism & FP64 Accuracy** | GSQ-RCO 71 `Q4_K`/`Q5_K` dense tensors ([`kq_all_fp64_ppl_tinv_summary.json`](runs/20261210_kq_all_determinism/kq_all_fp64_ppl_tinv_summary.json)) | Verify `rec[1]` `T=1,2,3,4,8,16`: **`0 / 248,320`** (vs `KQ_ALL=0` `max_abs = 1.014`); FP64 ref `l2_rel`: `Q4_K 8.93e-8` (vs `native 1.37e-7`), `Q5_K 1.06e-7` (vs `native 1.35e-7`); `22K` PPL **`3.0656 (+0.0000)`** |
+| **Greedy `p18k` Determinism (`3/3`, Cold `reused=0`)** | GSQ-RCO (`LT75 + KQ_ALL=1`, `pf8192`) & Unsloth (`LT75` & `BARE` `pf8192`) | GSQ-RCO active **`c96f82ad28d0`** (`len=255`, `3/3`, needle+code exact; supersedes `KQ_ALL=0` `e5d78b0048e2`); Unsloth **`a1b3dfaa02f6`** (`3/3`) |
 
 ### Running `gates/verify_gates.py`
 
@@ -146,7 +157,7 @@ python scripts\repack_mtp_q4_0.py `
     --out C:\models\gsq-rco\pack-gsq-rco-iq3xxs-bf16ple\mtp-gsq-dec7-q4_0-dvocab `
     --draft-vocab C:\work\Strata\data\draft_vocab_latin.bin
 
-# 4. Serve GSQ-RCO IQ3_XXS (1-env LT75, 128K all-VRAM, --prefill 8192)
+# 4. Serve GSQ-RCO IQ3_XXS (LT75 + STRATA_RDNA_KQ_ALL=1, 128K all-VRAM, --prefill 8192)
 .\scripts\serve_lt75.ps1 `
     -StrataExe C:\work\Strata\build-therock102\strata.exe `
     -RocmBin C:\work\rocm-venv\Lib\site-packages\_rocm_sdk_devel\bin `
@@ -179,7 +190,7 @@ Full negative-results engineering log in [`docs/WHAT_DIDNT_WORK.md`](docs/WHAT_D
 1. **Sustained solo ceiling (`~245–295 tok/s`):** Built-in Apache-2.0 MTP averages `~2.3–2.9` accepted tokens/round; breaking `300+ tok/s` sustained solo requires either a stronger open drafter or higher memory bandwidth.
 2. **Power limit (`+15%` AMD PL):** All benchmarks ran at `+15%` PL (`~370–410 W` sustained / `441–449 W` peak). Stock `0%` PL (`~355 W`) will run slightly lower boost clocks on long prefills.
 3. **Every `N > 1` multi-slot lockstep run stays `< 1.0×` vs `46K` solo (`272.2`):** `--batch-mtp` shares `kVerifyNarrowT = 8` across slots; use `N = 4` (`4×64K` all-VRAM, `0.97×` vs `46K` solo, `263.9 tok/s` agg) when overlapping tool/`pytest`/human think gaps.
-4. **Rejected / default-OFF dead ends:** ROCm 6.4 (`permlanex16` silicon codegen bug), `HC INT8` (`KL 8.0–17.7`), `Q80_WMMA` (`KL 0.118`), `W16=1024` (`-1.1 GiB` for `+2.6%`), Persistent-group MoE `sgrid` (`+0.03..+0.57 ms` regression), `STRATA_RDNA_KQ_ALL=1` (`-0.2%..-5.5%` & non-bit-exact), `TreeWY`/`SAM`/`HybridSpec`, app-local `#17666` CLR.
+4. **Rejected / default-OFF dead ends:** ROCm 6.4 (`permlanex16` silicon codegen bug), `HC INT8` (`KL 8.0–17.7`), `Q80_WMMA` (`KL 0.118`), `W16=1024` (`-1.1 GiB` for `+2.6%`), Persistent-group MoE `sgrid` (`+0.03..+0.57 ms` regression), `TreeWY`/`SAM`/`HybridSpec`, app-local `#17666` CLR. *(Note: `STRATA_RDNA_KQ_ALL=1` was initially rejected as a raw-speed micro-opt, then promoted in `ER-015` strictly as a determinism + FP64 accuracy fix for GSQ-RCO's 71 `Q4_K`/`Q5_K` dense tensors.)*
 
 ---
 
@@ -188,7 +199,7 @@ Full negative-results engineering log in [`docs/WHAT_DIDNT_WORK.md`](docs/WHAT_D
 ```text
 .
 ├── README.md                          # Primary GSQ-RCO recipe card, speed/PPL/concurrency tables, build & run
-├── DECISION_LOG.md                    # Append-only chronological engine engineering log (ER-001 .. ER-014)
+├── DECISION_LOG.md                    # Append-only chronological engine engineering log (ER-001 .. ER-015)
 ├── pins.json                          # Machine-readable upstream, 22-patch, tuning & anchor pins
 ├── LICENSE                            # MIT License (recipe repo)
 ├── THIRD_PARTY_MIT_LLAMAMPERE.md      # Verbatim MIT notice for JsonCopyDrafter (must ship w/ binaries)
@@ -198,7 +209,7 @@ Full negative-results engineering log in [`docs/WHAT_DIDNT_WORK.md`](docs/WHAT_D
 ├── scripts/                           # setup_windows.ps1, serve_*.ps1, repack_mtp_q4_0.py, verify_pins.py, verify_hsaco_spills.py, bench_interleaved.py, win_gpu_telemetry.py
 ├── gates/                             # anchors.json + verify_gates.py
 ├── docs/                              # BUILD_WINDOWS_XTX.md, HIGH_CONTEXT_AND_CONCURRENCY.md, WHAT_DIDNT_WORK.md, BENCHMARK_METHODOLOGY.md
-├── runs/                              # Sanitized raw JSONs (20261209_gsq_rco_stage2b/, 20261209_highctx_and_multislot/, 20261209_step1_interleaved/)
+├── runs/                              # Sanitized raw JSONs (20261210_kq_all_determinism/, 20261209_gsq_rco_stage2b/, 20261209_highctx_and_multislot/, 20261209_step1_interleaved/)
 └── reports/                           # FINAL_ENGINE_BENCHMARK_REPORT.md + sanitized engine archive/
 ```
 
