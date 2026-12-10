@@ -54,6 +54,36 @@ This repository is a **frozen, reproducible engine recipe** built on upstream [`
 
 Active `STRATA_RDNA_KQ_ALL=1` cold `N = 3` interleaved numbers come directly from [`runs/20261210_kq_all_determinism/`](runs/20261210_kq_all_determinism/). Earlier `KQ_ALL=0` (superseded for GSQ-RCO) `Patches 0001..0022` attribution runs remain archived in [`runs/20261209_gsq_rco_stage2b/`](runs/20261209_gsq_rco_stage2b/), and the prior Unsloth Stock `0.2.26` vs Patched `0001..0020` `N = 3` A-B-C baseline remains archived in [`runs/20261209_step1_interleaved/step1_summary.json`](runs/20261209_step1_interleaved/step1_summary.json).
 
+### 0. Upgrade Ladder at a Glance (Stock Strata → Active GSQ-RCO Stack)
+
+If you only read one table, read these two — they show **where the real speed and VRAM gains actually came from** versus what was a modest polish or a determinism trade-off (every row is an `N = 3` median from the committed JSONs above).
+
+#### Cumulative Upgrade Ladder
+
+| Stage | What Changed | Prefill (`pp45k`) | Decode (`cur_mean`) | Decode (`p18k`) | Free VRAM min (`kv=20K`) |
+|---|---|---:|---:|---:|---:|
+| **0. Stock Strata `v0.2.26`** *(Unsloth; GSQ won't boot)* | Upstream prebuilt binary (`pf4096`, Dec-5 MTP, system runtime) | `2,259.5 t/s` | `151.6 t/s` | `224.4 t/s` | `2,241 MiB` (`2.19 GiB`) |
+| **1. Base RDNA 3 Patches (`0001..0020`, BARE `0`-env)** | Fused Q8/Q4/Q6 RDNA 3 MoE + slab alloc + BF16 PLE + GDN fuse + TheRock `10.2.0` (`pf4096`) | `2,466.6 t/s` *(+9.2%)* | **`251.7 t/s`** *(**+66.0%**)* | **`379.4 t/s`** *(**+69.1%**)* | `4,047 MiB` *(+1.76 GiB)* |
+| **2. + `LT75` Tuning + `--prefill 8192`** *(Unsloth)* | 75-row `gfx1100` hipBLASLt GEMM table + 8K prefill chunks (Dec-5 MTP) | **`3,949.5 t/s`** *(**+60.1%**)* | `227.0 t/s` | `380.4 t/s` | `3,976 MiB` (`3.88 GiB`) |
+| **3. Switch Quant to `GSQ-RCO IQ3_XXS` (`0021` unlock)** | Smaller `3.25 bpw` experts (`11.28` vs `13.20 GiB`, Dec-5 MTP) | `3,832.1 t/s` *(-3.0%)* | `238.3 t/s` | `335.4 t/s` | **`6,316 MiB`** *(**+2.29 GiB**)* |
+| **4. + GSQ C++ Kernel Patch (`0022`)** | `IQ2_*` RDNA 3 MoE + `pair2` GDN + `KQ_WIDE16` (Dec-5 MTP) | `3,829.8 t/s` *(-0.1%)* | `242.9 t/s` *(+1.9%)* | `345.6 t/s` *(+3.0%)* | `6,321 MiB` (`6.17 GiB`) |
+| **5. + Dec-7 `Q4_0` Repacked MTP (`p=0.50`, superseded)** | Embedded Dec-7 MTP repacked `Q4_K → Q4_0` (`KQ_ALL=0`) | `3,846.1 t/s` *(+0.4%)* | **`257.4 t/s`** *(**+6.0%**)* | **`396.4 t/s`** *(**+14.7%**)* | `6,321 MiB` (`6.17 GiB`) |
+| **6. + `STRATA_RDNA_KQ_ALL=1` (Active Recipe, cold `reused=0`)** | Fixes GSQ `T<=3` vs `T>=4` non-determinism (`0/248,320` diff) | **`3,875.0 t/s`** | `253.5 t/s` *(-2.8% vs paired `KQ_ALL=0` `260.8`)* | `379.0 t/s` | **`6,369 MiB`** (`6.22 GiB`) |
+| **Net Total (Stage 0 → Stage 6)** | **All engine & quant upgrades combined** | **`+71.5%`** | **`+67.2%`** | **`+68.9%`** | **`+4,128 MiB` (+184%)** |
+
+> **Ladder notes:** (a) Stages 0–2 use Unsloth `UD-IQ3_XXS` because Stock `v0.2.26`/`v0.2.27` cannot boot GSQ-RCO (`STRATA_D_FMTS` lacks `IQ2_XXS`/`XS`/`S` down projections); Stages 3–6 are GSQ-RCO `IQ3_XXS`. (b) Stage 0 → 1 combines Patches `0001..0020` with the TheRock `10.2.0` runtime (the `A`-vs-`B` confound noted in [`runs/20261209_step1_interleaved/step1_summary.json`](runs/20261209_step1_interleaved/step1_summary.json)). (c) Stage 1 → 2 `cur_mean` drops from `251.7` (`BARE`, `pf4096`) to `227.0` (`LT75`, `pf8192`) because the greedy token trajectory shifts slightly on `cur_p2` while prefill jumps `+60.1%` (`+22.5%` from `LT75` at `pf4096`, then `+30.7%` from `--prefill 8192`). (d) Rows span three measurement sessions (`Step 1` at `~362–376 W`, `Stage 2B` at `~370–410 W`, and the cold `KQ_ALL` run at `~370 W`), so stage-to-stage deltas include a few percent of cross-session power variance.
+
+#### Isolated Contribution of Each Upgrade
+
+| Upgrade | Measured Isolated Effect | Honest Verdict |
+|---|---|---|
+| **Base RDNA 3 Patches (`0001..0020`) + TheRock `10.2.0`** | **`+66.0%` MTP decode**, `+23.5–33.8%` `nospec` (`T=1`), **`+1.76 GiB` free VRAM** | **Primary decode & VRAM win** — accounts for almost the entire decode jump over Stock. |
+| **`LT75` hipBLASLt Table + `--prefill 8192`** | **`+60.1%` `pp45k` prefill** (`2,466.6 → 3,949.5 t/s`; `+23–25%` vs `0`-env BARE on GSQ) | **Primary prefill win** — accounts for almost the entire prefill jump. |
+| **Switch to `GSQ-RCO IQ3_XXS` (`0021` unlock)** | **`+2.29 GiB` extra free VRAM** (`448K` all-VRAM solo, `2×128K` / `4×64K` all-VRAM); `-2.5%` on OOS 4-turn coding | **VRAM & context-reach win**, **not** a solo decode speedup (trade: `+0.85%..+3.1%` heavy-tail mean PPL). |
+| **Dec-7 `Q4_0` MTP Repack (`p=0.50`)** | **`+6.0%` GSQ / `+8.6%` Unsloth** `cur_mean`, **`+14.7–15.0%` `p18k`** *(in-sample probes, measured under `KQ_ALL=0`)* | **Free throughput win** on structured probes (zero C++ changes, ~17 s repack; on held-out coding `p=0.50` won `4/4` on Unsloth and tied `p=0.35` on GSQ). |
+| **GSQ C++ Kernel Patch (`0022`)** | `+1.9%` `cur_mean`, `+3.0%` `p18k`, `-5.4%` verify time at `T=10` | **Modest polish** (regressed short `tg128` `-12.5%` under `KQ_ALL=0`). |
+| **`STRATA_RDNA_KQ_ALL=1`** | `0/248,320` bit-exact `T=1..16`, closer FP64 (`8.93e-8` / `1.06e-7`), `+0.0000` `22K` PPL | **Determinism & accuracy fix** (not a speedup — costs `-2.8%` cold `cur_mean` and `-0.7..-2.2%` `nospec`). |
+
 ### 1. Active Cold `N = 3` Interleaved: `GSQ-RCO` `STRATA_RDNA_KQ_ALL=1` vs Superseded `KQ_ALL=0` (`--conversation-cache-mib 0`, `reused = 0` on Every Call, `--prefill 8192`, `Dec-7 Q4_0 p=0.50`, `0` Evict, `0` TDR)
 
 > **Important framing:** `STRATA_RDNA_KQ_ALL=1` is a **determinism + FP64 accuracy fix** (`0 / 248,320` logit diffs across `T = 1..16`, closer to FP64, `+0.0000` PPL), **not** a throughput optimization. Because it changes the greedy trajectory on GSQ-RCO's 71 `Q4_K`/`Q5_K` dense tensors (shifting `p18k` from `e5d78b0048e2` `len=308` to **`c96f82ad28d0`** `len=255`), differences in `tg128`/`p18k`/`cur_mean` reflect different generated token streams rather than a kernel speedup (`nospec` `T=1` is `-0.7%..-2.2%`, `cur_mean` is `-2.8%`).

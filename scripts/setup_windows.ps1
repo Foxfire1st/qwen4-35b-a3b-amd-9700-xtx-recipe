@@ -47,7 +47,7 @@ Write-Host "    Base tree SHA verified: $BaseTree"
 
 Write-Host "==> 3. Applying 22 HIP patches via git am..."
 $PatchFiles = Get-ChildItem -Path (Join-Path $RecipeDir "patches\hip") -Filter "*.patch" | Sort-Object Name | ForEach-Object { $_.FullName }
-git -C $StrataDir -c user.name="Strata Recipe" -c user.email="recipe@users.noreply.github.com" am @PatchFiles
+git -C $StrataDir -c user.name="Local Builder" -c user.email="local-builder@localhost" am @PatchFiles
 if ($LASTEXITCODE -ne 0) { throw "git am failed" }
 
 Write-Host "==> 4. Verifying exact patched tree SHA..."
